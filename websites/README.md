@@ -38,6 +38,7 @@ Strong and live, one step below S.
 | 2 | 1. **Pakachi Kitchen**<br>2. Herndon, VA<br>3. Pakistani halal home cooking, a weekly 6-dish deal | [(571) 341-0009](https://wa.me/15713410009) (same number for call/text) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/pakachi-kitchen/ | `websites/TruongSon-demos/scrollcraft/builds/pakachi-kitchen/` |
 | 3 | 1. **El Salvadoreño Restaurant & Grill**<br>2. Kendall, Miami, FL<br>3. Salvadoran pupusas, grill, breakfast, party trays | [(786) 606-1159](https://wa.me/17866061159) (phone 305-271-3101) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/el-salvadoreno/ (v2, the flag) | `websites/TruongSon-demos/scrollcraft/builds/el-salvadoreno/` |
 | 4 | 1. **Gochón**<br>2. Doral, FL<br>3. Venezuelan pasapalos (tequeños, empanadas, pastelitos) by the piece or the party box | [(786) 670-5020](https://wa.me/17866705020) (phone 305-631-2248) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/gochon/ | `websites/TruongSon-demos/scrollcraft/builds/gochon/` |
+| 5 | 1. **Cantinho Mineiro**<br>2. Newark, NJ (Ironbound, 2 locations)<br>3. Brazilian comida mineira: buffet by the pound, churrasco, caldos, plates | [(862) 298-1264](https://wa.me/18622981264) (to confirm; phone 973-323-9372) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/cantinho-mineiro/ | `websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro/` |
 
 ### B
 
