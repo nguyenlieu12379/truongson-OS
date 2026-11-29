@@ -15,7 +15,10 @@
   const w1 = $('w1'), w2 = $('w2'), ch1 = [...w1.querySelectorAll('.ch')], ch2 = [...w2.querySelectorAll('.ch')];
   const heroL = $('heroL'), heroR = $('heroR');
   const fire = $('fire'), fireImg = fire.querySelector('img'), scrim = $('scrim'), pot = $('pot');
+  const pots = [pot, $('potB'), $('potC')], tagsP = [$('tagA'), $('tagB'), $('tagC')], limes = [$('lime1'), $('lime2')];
+  const pins = [...document.querySelectorAll('.pin')];
   const soups = $('soups'), spH = [soups.querySelector('h2'), soups.querySelector('.size')], spRows = [...soups.querySelectorAll('li')];
+  const kRows = spRows.filter((r) => r.dataset.k !== undefined);
   const peak = $('peak'), buf = $('buf'), quote = $('quote');
   const trays = [...document.querySelectorAll('.tile:not(.plate)')], plates = [...document.querySelectorAll('.tile.plate')];
   const carte = $('carte'), ctH = [carte.querySelector('h2')], ctRows = [...carte.querySelectorAll('li')];
@@ -38,13 +41,14 @@
 
   // the score
   const T = {
-    toSoup: [0.04, 0.13], soupIn: [0.09, 0.19], soupOut: [0.24, 0.28],
-    lift: [0.24, 0.3], rise: [0.245, 0.37], pkIn: [0.355, 0.43], pkOut: [0.49, 0.53],
+    toSoup: [0.04, 0.13], soupIn: [0.09, 0.17], swap1: [0.175, 0.205], swap2: [0.235, 0.265], soupOut: [0.29, 0.32],
+    lift: [0.285, 0.335], rise: [0.29, 0.4], pkIn: [0.385, 0.45], pins: [0.415, 0.46], pkOut: [0.5, 0.535],
     toRib: [0.5, 0.585], bufIn: [0.53, 0.6], pan: [0.585, 0.72], bufOut: [0.7, 0.735],
     toPlates: [0.712, 0.79], ctIn: [0.75, 0.82], ctOut: [0.86, 0.895], platesOut: [0.862, 0.91],
     back: [0.885, 0.955], cta: [0.955, 0.99],
   };
   const FW = SZ.fire[0], FH = SZ.fire[1], PA = SZ.pot[0] / SZ.pot[1];
+  const PAB = SZ['pot-feijao'][0] / SZ['pot-feijao'][1], PAC = SZ['bowl-macarrao'][0] / SZ['bowl-macarrao'][1];
   const COAL = 0.15;   // the bottom 15% of their churrasqueira photo is the bed of coals
 
   let VW = 0, VH = 0, TOP = 66, mob = false, L = {};
@@ -135,6 +139,16 @@
       L.sp = { x: lx, y: TOP + Math.max(10, (AV - lh * s) / 2), s };
     }
 
+    // the bean pot and the noodle bowl take the hero pot's place on the coals, bottoms on the same line
+    {
+      const P1 = L.pot1, cx = P1.x + P1.w / 2, bot = P1.y + P1.h;
+      const wb = P1.w * 1.08, hb = wb / PAB, wc = P1.w * 0.8, hc = wc / PAC;
+      L.potB1 = R(cx - wb / 2, bot - hb - P1.h * 0.02, wb, hb);
+      L.potC1 = R(cx - wc / 2, bot - hc - P1.h * 0.05, wc, hc);
+      L.potS = [P1, L.potB1, L.potC1];
+    }
+    L.tagW = tagsP.map((t) => t.offsetWidth); L.tagH = tagsP[0].offsetHeight;
+
     // ---- peak: the whole screen is the fire; the copy sits low on a scrim
     L.full = R(0, 0, VW, VH);
     fitW(peak, mob ? VW - pad * 2 : Math.min(560 * K, VW * 0.44));
@@ -207,6 +221,30 @@
       L.pot2 = potAt(rx0 + rw / 2, by + 18, d); L.strip2 = stripUnder(L.pot2);
     }
 
+    // ---- two lime halves (from their noodle soup photo) drift through the blank space of each scene
+    {
+      const ls = mob ? 46 : Math.min(96, VW * 0.065); L.ls = ls;
+      const sq = (x, y) => R(x - ls / 2, y - ls / 2, ls, ls);
+      const off = (x, y) => R(x, y, ls, ls);
+      const P0 = L.pot0, P1 = L.pot1, P2 = L.pot2;
+      const KP = {};
+      KP.hero = [sq(P0.x - ls * 0.2, P0.y + P0.h * 0.78), sq(P0.x + P0.w + ls * 0.25, P0.y + P0.h * 0.3)];
+      KP.soup = mob ? [sq(P1.x - ls * 0.6, P1.y + P1.h * 0.7), sq(P1.x + P1.w + ls * 0.5, P1.y + P1.h * 0.45)]
+        : [sq(P1.x - ls * 0.15, P1.y + P1.h * 0.86), sq(P1.x + P1.w * 0.12, P1.y - ls * 0.1)];
+      KP.up = [off(KP.soup[0].x - VW * 0.1, -ls * 2), off(KP.soup[1].x + VW * 0.1, -ls * 2.4)];
+      if (mob) {
+        KP.buf = [off(-ls * 2, L.ry + L.rh * 0.5), off(VW + ls, L.ry + L.rh * 0.3)];
+        KP.pl = KP.buf;
+      } else {
+        KP.buf = [sq(pad + ls * 0.9, Math.min(VH - ls, L.ry + L.rh + (VH - L.ry - L.rh) / 2)), sq(VW - pad - ls * 0.8, TOP + ls * 0.9)];
+        const pr = L.pl[2], pl0 = L.pl[0];
+        KP.pl = [sq(pl0.x + ls * 0.3, Math.min(VH - ls * 0.7, pl0.y + pl0.h + ls * 0.9)), sq(pr.x + pr.w - ls * 0.2, Math.max(TOP + ls * 0.6, pr.y - ls * 0.6))];
+      }
+      KP.out = [off(VW + ls * 2, VH * 0.6), off(VW + ls * 3, VH * 0.3)];
+      KP.close = [sq(P2.x - ls * 0.25, P2.y + P2.h * 0.75), sq(P2.x + P2.w + ls * 0.2, P2.y + P2.h * 0.3)];
+      L.lk = [[0, 'hero'], [0.04, 'hero'], [0.13, 'soup'], [0.28, 'soup'], [0.335, 'up'], [0.54, 'up'], [0.6, 'buf'], [0.71, 'buf'], [0.79, 'pl'], [0.862, 'pl'], [0.9, 'out'], [0.92, 'out'], [0.96, 'close'], [1, 'close']].map(([q, k]) => [q, KP[k]]);
+    }
+
     // the one CTA: its home in the bar, and its slot in the close
     cta.classList.remove('travel'); ['left', 'top', 'width', 'height', 'fontSize'].forEach((x) => { cta.style[x] = ''; }); cta._c = {};
     const hr = cta.getBoundingClientRect();
@@ -265,28 +303,44 @@
     at(heroR, L.heroR.x + (L.heroR.left ? -1 : 1) * E3(clamp(ts * 1.4 - 0.1)) * VW * 1.1, L.heroR.y);
     vis(heroL, ts < 1); vis(heroR, ts < 1);
 
-    // ---- the pot: glides to the soups, lifts off for the fire, drops back on at the close
-    let P, rot = 0;
-    if (back > 0) {
-      const above = R(L.pot2.x, -L.pot2.h - 60, L.pot2.w, L.pot2.h);
-      P = rl(above, L.pot2, EO(seg(back, 0.25, 0.85)));
-      rot = (1 - EO(seg(back, 0.25, 0.85))) * 10;
-    } else {
-      P = rl(L.pot0, L.pot1, ts);
-      const lf = E3(lift);
-      if (lf > 0) { P = R(P.x + lf * VW * 0.04, lerp(P.y, -P.h - 80, lf), P.w, P.h); rot = -lf * 12; }
-    }
-    {
-      const hold = (holdHero || holdClose) && !still;
-      const bob = !hold && !still && lift === 0 ? Math.sin(time * 1.1) * 3 : 0;
+    // ---- the pots: the hero pot glides to the soups; the bean pot and the noodle bowl take turns on the coals
+    // (the one on the fire lifts straight up, the next drops in); the last one lifts off for the fire; the hero pot
+    // drops back on at the close
+    const sw = E3(seg(p, ...T.swap1)) + E3(seg(p, ...T.swap2));
+    const cur = sw < 0.5 ? 0 : sw < 1.5 ? 1 : 2;
+    pots.forEach((el, i) => {
+      let P = i === 0 ? rl(L.pot0, L.pot1, ts) : L.potS[i], rot = 0, shown = true;
+      const above = (r) => -r.h - 80;
+      const down = i === 0 ? 1 : clamp((sw - (i - 1)) * 2 - 1);
+      const up = i < 2 ? clamp((sw - i) * 2) : lift;
+      if (i === 0 && back > 0) {
+        const b = EO(seg(back, 0.25, 0.85));
+        P = rl(R(L.pot2.x, above(L.pot2), L.pot2.w, L.pot2.h), L.pot2, b); rot = (1 - b) * 10;
+      } else {
+        if (down < 1) { const d = EO(down); P = R(P.x, lerp(above(P), P.y, d), P.w, P.h); rot = (1 - d) * 8; }
+        if (up > 0) { const u = E3(up); P = R(P.x + u * VW * 0.03, lerp(P.y, above(P), u), P.w, P.h); rot = -u * 12; }
+        shown = down > 0 && up < 1;
+      }
+      const hold = i === 0 && (holdHero || holdClose) && !still;
+      const bob = !hold && !still && down >= 1 && up === 0 ? Math.sin(time * 1.1 + i) * 3 : 0;
       const sc = hold ? 1 + breath * 0.012 : 1;
       let extra = '';
       if (hold && !mob) extra = ` perspective(1100px) rotateX(${(-lean.y * 8).toFixed(2)}deg) rotateY(${(lean.x * 11).toFixed(2)}deg)`;
-      put(pot, 'width', `${r1(P.w)}px`);
-      put(pot, 'transformOrigin', '50% 50%');
-      put(pot, 'transform', `translate3d(${r1(P.x)}px,${r1(P.y + bob)}px,0)${extra}${rot ? ` rotate(${rot.toFixed(2)}deg)` : ''}${sc !== 1 ? ` scale(${sc.toFixed(4)})` : ''}`);
-      vis(pot, lift < 1 || back > 0.25);
-    }
+      put(el, 'width', `${r1(P.w)}px`);
+      put(el, 'transformOrigin', '50% 50%');
+      put(el, 'transform', `translate3d(${r1(P.x)}px,${r1(P.y + bob)}px,0)${extra}${rot ? ` rotate(${rot.toFixed(2)}deg)` : ''}${sc !== 1 ? ` scale(${sc.toFixed(4)})` : ''}`);
+      vis(el, i === 0 ? (back > 0.25 || (back === 0 && up < 1)) : shown);
+      // its tag, pinned at the rim: opens once the pot has landed, folds shut as it lifts
+      const t = tagsP[i];
+      const land = i === 0 ? E3(seg(p, T.soupIn[0] + 0.02, T.soupIn[1])) : E3(clamp((down - 0.6) / 0.4));
+      const r = back > 0 ? 0 : land * (1 - E3(clamp(up * 3)));
+      // desktop: on the open side, left of the pot; phones: over the pot's top edge
+      const tx = mob ? clamp(P.x + P.w * 0.5 - L.tagW[i] / 2, L.pad, VW - L.pad - L.tagW[i]) : Math.max(L.pad, P.x - L.tagW[i] * 0.55), ty = mob ? P.y - L.tagH * 0.35 : P.y + P.h * 0.14;
+      at(t, tx, ty + bob);
+      put(t, 'clipPath', `inset(0 ${r1((1 - r) * 100)}% 0 0 round 999px)`);
+      vis(t, r > 0.001);
+    });
+    kRows.forEach((row) => row.classList.toggle('on', +row.dataset.k === cur && ts >= 1 && lift === 0));
 
     // ---- the fire: a strip of coals under the pot > the whole screen > the first pan of the ribbon > back to a strip
     let F, ph, rx = 420, ry = 420, rad = 0;
@@ -333,6 +387,34 @@
       put(scrim, 'width', `${VW}px`); put(scrim, 'height', `${r1(L.scrim.h)}px`);
       at(scrim, 0, L.scrim.y + (1 - sa) * L.scrim.h + sb * L.scrim.h);
       vis(scrim, sa > 0 && sb < 1);
+    }
+
+    // ---- tags pinned to the food in the fire photo
+    {
+      const a = seg(p, ...T.pins), b = E3(seg(p, T.pkOut[0], T.pkOut[0] + 0.025));
+      pins.forEach((el, i) => {
+        const x = ph.x + +el.dataset.x * FW * ph.s, y = ph.y + +el.dataset.y * FH * ph.s;
+        const w = el.offsetWidth, h = el.offsetHeight;
+        const ok = x > 10 && x < VW - 10 && y > TOP + h && y < L.pk.y - 16 && back === 0 && tr === 0;   // never on the peak copy
+        const r = E3(clamp(a * 2 - i * 0.6)) * (1 - b);
+        at(el, clamp(x - 16, L.pad, VW - L.pad - w), y - h - 10);
+        put(el, 'clipPath', `inset(0 ${r1((1 - r) * 100)}% 0 0 round 999px)`);
+        vis(el, ok && r > 0.001);
+      });
+    }
+
+    // ---- the limes: from park to park, drifting while they rest
+    {
+      const K = L.lk; let k = 0;
+      while (k < K.length - 2 && p > K[k + 1][0]) k++;
+      const t = E3(seg(p, K[k][0], K[k + 1][0]));
+      limes.forEach((el, i) => {
+        const r = rl(K[k][1][i], K[k + 1][1][i], t);
+        const dx = still ? 0 : Math.sin(time * 0.6 + i * 2.3) * 6, dy = still ? 0 : Math.cos(time * 0.5 + i * 1.7) * 7;
+        put(el, 'width', `${r1(r.w)}px`);
+        at(el, r.x + dx, r.y + dy, 1, ` rotate(${r1((still ? 0 : time * (i ? -7 : 5)) + p * 360 * (i ? -1 : 1))}deg)`);
+        vis(el, r.x < VW + 5 && r.x + r.w > -5 && r.y + r.w > -5 && r.y < VH + 5);
+      });
     }
 
     // ---- the ribbon: trays trail the fire in from the right, pan left; the plates at the end step up

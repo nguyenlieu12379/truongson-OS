@@ -24,3 +24,4 @@ Gathered 2026-11-29 from their Instagram (@cantinhomineiro_newark, @cantinhomine
 - Hero dish: the red pot looks like Mandioca com Carne (their most-rated Uber Eats item). Confirm the name.
 - Soup prices differ: Uber Eats $10 flat vs in-store menu $7 / $10. Page uses the in-store menu.
 - Marmita sizes $12 / $30 / $35 / $48: the jump from $12 to $30 looks like party trays. Confirm before using.
+- Soup photos named by look: Caldo de feijão (ig 050), Macarrão com frango (ig 109). Plates named by look: Bife acebolado, Frango à parmegiana, Porco acebolado. Confirm the names.

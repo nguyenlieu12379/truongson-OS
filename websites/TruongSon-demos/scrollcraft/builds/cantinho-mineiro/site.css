@@ -151,3 +151,28 @@ h2 em, .lead em { font-style: normal; color: var(--word); }
 .demo { position: fixed; z-index: 3; right: 14px; bottom: 8px; margin: 0; font: 600 0.68rem/1.3 var(--sans); color: var(--ink-2); opacity: 0.8; pointer-events: none; }
 .demo.on-fire { color: rgb(255 255 255 / 0.75); }
 @media (max-width: 760px) { .demo { left: 16px; right: auto; bottom: 4px; font-size: 0.6rem; } }
+
+/* ---- S pass: tags pinned to the food, the row that is on the fire, captions, drifting limes ---- */
+.ptag, .pin { z-index: 9; display: flex; align-items: baseline; gap: 8px; padding: 8px 13px 9px 11px; border-radius: 999px; white-space: nowrap;
+  background: var(--card); color: var(--ink); box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.55); will-change: transform, clip-path; }
+.ptag i, .pin i { align-self: center; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgb(184 29 43 / 0.16); flex: none; }
+.ptag b, .pin b { font: 800 0.9rem/1.1 var(--sans); }
+.ptag span { font: 400 1rem/1 var(--serif); color: var(--word); }
+.pin { background: rgb(255 255 255 / 0.94); color: #1F1715; }
+.pin i { background: var(--gold); box-shadow: 0 0 0 4px rgb(217 168 69 / 0.3); }
+.list li .n b, .list li .p { transition: color 0.35s; }
+.list li[data-k] .n b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; vertical-align: 2px; border-radius: 50%; background: var(--line); transition: background 0.35s, box-shadow 0.35s; }
+.list li.on .n b { color: var(--word); }
+.list li.on .n b::after { background: var(--red); box-shadow: 0 0 0 4px rgb(184 29 43 / 0.16); }
+:root[data-theme-now="dark"] .list li.on .n b::after { background: var(--word); }
+.tile figcaption { position: absolute; left: 10px; bottom: 10px; padding: 6px 11px 7px; border-radius: 999px; background: rgb(255 255 255 / 0.94); color: #1F1715;
+  font: 800 0.78rem/1.1 var(--sans); white-space: nowrap; box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6); }
+.tile.plate figcaption { font-size: 0.86rem; }
+.tile.plate figcaption span { font: 400 1rem/1 var(--serif); color: #B81D2B; margin-left: 4px; }
+.lime { z-index: 7; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 12px 14px rgb(var(--sh) / 0.28)); }
+.cl-av { display: inline-block; vertical-align: middle; width: 52px; height: 52px; border-radius: 50%; margin-bottom: 12px; box-shadow: 0 0 0 1px rgb(var(--sh) / 0.14), 0 8px 18px -10px rgb(var(--sh) / 0.6); }
+.close .rated { margin-top: 6px; font-weight: 700; color: var(--ink); }
+.close .open { margin-left: 12px; vertical-align: middle; margin-bottom: 12px; }
+.close.compact .cl-av { width: 40px; height: 40px; margin-bottom: 6px; }
+.close.compact .rated { font-size: 0.82rem; margin-top: 2px; }
+@media (max-width: 760px) { .ptag { padding: 6px 10px 7px 9px; gap: 6px; } .ptag b { font-size: 0.78rem; } .ptag span { font-size: 0.86rem; } .tile figcaption { font-size: 0.7rem; left: 7px; bottom: 7px; padding: 5px 9px 6px; } }

@@ -1,7 +1,7 @@
 # Writes index.html. Bump V on every change to site.css or site.js.
 # Run from the build folder: python lab/make_html.py
 import json
-V = 6
+V = 10
 WA = "https://wa.me/18622981264?text=Ol%C3%A1%21%20I%27d%20like%20to%20order%20from%20Cantinho%20Mineiro."
 ICON = ('<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2Z" '
         'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="d d1" cx="8.4" cy="12" r="1.15"/>'
@@ -14,7 +14,7 @@ SOUPS = [("Mandioca com carne", "yuca and beef", "$7", "$10"),
          ("Caldo de feijão", "bean soup, mineiro style", "$7", "$10"),
          ("Canja de galinha", "chicken and rice", "$7", "$10"),
          ("Caldo verde", "potato, collards, sausage", "$7", "$10"),
-         ("Macarrão com carne", "noodle soup, or with chicken", "$7", "$10"),
+         ("Macarrão com frango", "noodle soup, or with beef", "$7", "$10"),
          ("Sopa de ervilha", "split pea with bacon", "$7", "$10"),
          ("Vegetais com frango", "vegetables, or with beef", "$7", "$10"),
          ("Sopa da imunidade", "the house special", "$8", "$10")]
@@ -28,15 +28,18 @@ CARTE = [("Tutu à mineira", "bean purée, the Minas classic", "$28"),
          ("Frango grelhado", "grilled chicken", "$22"),
          ("Filé de peixe", "breaded fish fillet", "$22"),
          ("Marmita de churrasco", "mixed churrasco to go", "$22")]
-soup_rows = "\n".join(f'        <li><span class="n"><b>{n}</b><small>{d}</small></span><span class="p">{a}<i>/</i>{b}</span></li>' for n, d, a, b in SOUPS)
+KPOT = {0: 0, 1: 1, 4: 2}   # rows with a pot of their own on the fire: mandioca (hero pot), feijão, macarrão
+soup_rows = "\n".join(f'        <li{(" data-k=" + chr(34) + str(KPOT[i]) + chr(34)) if i in KPOT else ""}><span class="n"><b>{n}</b><small>{d}</small></span><span class="p">{a}<i>/</i>{b}</span></li>' for i, (n, d, a, b) in enumerate(SOUPS))
 carte_rows = "\n".join(f'        <li><span class="n"><b>{n}</b><small>{d}</small></span><span class="p">{p}</span></li>' for n, d, p in CARTE)
 
 TRAYS = ["Collards, eggs, sausage and torresmo, with a tomato rose", "Roast potatoes and peppers", "Potato salad under onion flowers",
          "Collards, beans and crackling", "Fish with lemon", "Carrot salad with potato sticks", "Collards, sausage and torresmo",
          "Chicken salad with potato sticks", "Baked pasta with a tomato rose"]
-tiles = "\n".join(f'    <figure class="tile" data-i="{i}"><img src="assets/tray{i+1}.webp" alt="{a}, on their buffet" decoding="async"></figure>' for i, a in enumerate(TRAYS))
+CAP = ["Collards, eggs and torresmo", "Roast potatoes", "Potato salad", "Collards, beans, crackling", "Fish with lemon", "Carrot salad, potato sticks", "Collards and linguiça", "Chicken salad", "Baked pasta"]
+tiles = "\n".join(f'    <figure class="tile" data-i="{i}"><img src="assets/tray{i+1}.webp" alt="{a}, on their buffet" decoding="async"><figcaption>{CAP[i]}</figcaption></figure>' for i, a in enumerate(TRAYS))
 PLATES = ["Steak with onions, rice, fries and salad", "Chicken parm with rice", "Pork with onions, rice and salad"]
-plates = "\n".join(f'    <figure class="tile plate" data-i="{i}"><img src="assets/plate{i+1}.webp" alt="{a}, on their engraved table" decoding="async"></figure>' for i, a in enumerate(PLATES))
+PCAP = [("Bife acebolado", "$25"), ("Frango à parmegiana", "$24"), ("Porco acebolado", "$25")]
+plates = "\n".join(f'    <figure class="tile plate" data-i="{i}"><img src="assets/plate{i+1}.webp" alt="{a}, on their engraved table" decoding="async"><figcaption>{PCAP[i][0]} <span>{PCAP[i][1]}</span></figcaption></figure>' for i, a in enumerate(PLATES))
 
 DIR1 = "https://www.google.com/maps/search/?api=1&amp;query=Cantinho+Mineiro+174+Wilson+Ave+Newark+NJ"
 DIR2 = "https://www.google.com/maps/search/?api=1&amp;query=Cantinho+Mineiro+2+51+Niagara+St+Newark+NJ"
@@ -90,6 +93,15 @@ html = f'''<!doctype html>
     <div class="fire" id="fire"><img src="assets/fire.webp" alt="Their churrasqueira: picanha and skewers turning over open coals" fetchpriority="high"></div>
     <div class="scrim" id="scrim" aria-hidden="true"></div>
     <img class="pot" id="pot" src="assets/pot.webp" alt="Mandioca com carne in their red pot" fetchpriority="high">
+    <img class="pot" id="potB" src="assets/pot-feijao.webp" alt="Caldo de feijão in a brown clay pot" decoding="async">
+    <img class="pot" id="potC" src="assets/bowl-macarrao.webp" alt="Noodle soup with chicken in a white bowl" decoding="async">
+    <p class="ptag" id="tagA" aria-hidden="true"><i></i><b>Mandioca com carne</b><span>$7 / $10</span></p>
+    <p class="ptag" id="tagB" aria-hidden="true"><i></i><b>Caldo de feijão</b><span>$7 / $10</span></p>
+    <p class="ptag" id="tagC" aria-hidden="true"><i></i><b>Macarrão com frango</b><span>$7 / $10</span></p>
+    <img class="lime" id="lime1" src="assets/lime1.webp" alt="" decoding="async">
+    <img class="lime" id="lime2" src="assets/lime2.webp" alt="" decoding="async">
+    <p class="pin" data-x="0.40" data-y="0.70" aria-hidden="true"><i></i><b>Picanha</b></p>
+    <p class="pin" data-x="0.66" data-y="0.93" aria-hidden="true"><i></i><b>Open coals</b></p>
 
     <section class="list soups" id="soups" aria-labelledby="spH">
       <h2 id="spH">Caldos, hot <em>from the pot.</em></h2>
@@ -123,8 +135,9 @@ html = f'''<!doctype html>
     </section>
 
     <section class="close" id="close" aria-labelledby="clH">
-      <p class="open open-now">Open daily, 11 AM to 10 PM</p>
+      <img class="cl-av" src="assets/avatar.webp" alt="Cantinho Mineiro logo" width="148" height="148"><p class="open open-now">Open daily, 11 AM to 10 PM</p>
       <h2 id="clH">Two kitchens <em>in the Ironbound.</em></h2>
+      <p class="rated">4.0 on Google, 334 reviews</p>
       <p class="story">Free delivery in the Ironbound. Hillside, Elizabeth and Kearny for a fee.</p>
       <div class="locs">
         <div class="loc"><h3>Wilson Ave</h3><p>174 Wilson Ave, Newark, NJ 07105</p><p><a href="tel:+19733239372">(973) 323-9372</a></p><p>Daily 11 AM to 10 PM · <a href="{DIR1}" target="_blank" rel="noopener">Directions</a></p></div>

@@ -14,6 +14,9 @@ def crop(i, ar, name, w=900, fy=0.5, fx=0.5, box=None):
     else: nh = W / ar; y0 = (H - nh) * fy; im = im.crop((0, int(y0), W, int(y0 + nh)))
     return save(im, name, w, 78)
 save(Image.open("lab/cuts/pot.png"), "pot", 900, 84)
+save(Image.open("lab/cuts/pot-feijao.png"), "pot-feijao", 800, 84)
+save(Image.open("lab/cuts/bowl-macarrao.png"), "bowl-macarrao", 640, 84)
+for n in ("lime1", "lime2"): save(Image.open(f"lab/cuts/{n}.png"), n, 240, 86)
 save(Image.open(IG % 158).convert("RGB"), "fire", 1080, 80)
 save(Image.open("assets/source/ig-avatar.png").convert("RGB"), "avatar", 148, 88)
 # the buffet ribbon: their trays, 4:3
