@@ -13,7 +13,7 @@ websites/
 
 ## Sites
 
-Ranked S, A, B, C by Son and Truong (2026-11-27; Sweets by Carla G up to S and Pakachi Kitchen down to A, Cardamom S, Gochón down to A, Estação do Pão high A, Son, 2026-11-28; Famous Princess A, Son, 2026-11-29). The rank replaces the old Best, Normal and Failures tiers, and the same rank is the lead's status in `prospects/leads.csv` (`built-S`, `built-A`, `built-B`, `built-C`). No primary demo; pick the one that fits the prospect, highest rank first.
+Ranked S, A, B, C by Son and Truong (2026-11-27; Sweets by Carla G up to S and Pakachi Kitchen down to A, Cardamom S, Gochón down to A, Estação do Pão high A, Son, 2026-11-28; Famous Princess A then S after the S pass, Son, 2026-11-29). The rank replaces the old Best, Normal and Failures tiers, and the same rank is the lead's status in `prospects/leads.csv` (`built-S`, `built-A`, `built-B`, `built-C`). No primary demo; pick the one that fits the prospect, highest rank first.
 
 ### S
 
@@ -27,6 +27,7 @@ The reference set: start a new build from what these do (centred moving hero, un
 | 4 | 1. **CB Bakery**<br>2. Worcester, MA<br>3. Brazilian bakery and restaurant: salgados, sweets, lunch plates, open 5am | [(508) 410-9302](https://wa.me/15084109302) (call to order 508-792-9333) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/cb-bakery/ | `websites/TruongSon-demos/scrollcraft/builds/cb-bakery/` |
 | 5 | 1. **Sweets by Carla G**<br>2. Homestead, FL<br>3. Custom celebration cakes | [(305) 399-1386](https://wa.me/13053991386) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/sweets-by-carla-g/ | `websites/TruongSon-demos/scrollcraft/builds/sweets-by-carla-g/` |
 | 6 | 1. **Cardamom**<br>2. Niles, IL<br>3. Hyderabadi (100% Zabiha halal) restaurant: biryani, starters, open late, catering and banquet. Google lists it temporarily closed: confirm before the call | [(773) 273-5730](https://wa.me/17732735730) (phone 847-410-7335) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/cardamom/ | `websites/TruongSon-demos/scrollcraft/builds/cardamom/` |
+| 7 | 1. **Famous Princess African Kitchen**<br>2. Houston, TX<br>3. Nigerian kitchen: swallow and soup, rice and stew, day specials, catering | [(832) 419-5670](https://wa.me/18324195670) (phone 281-815-5443) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/famous-princess/ | `websites/TruongSon-demos/scrollcraft/builds/famous-princess/` |
 
 ### A
 
@@ -39,7 +40,6 @@ Strong and live, one step below S.
 | 3 | 1. **El Salvadoreño Restaurant & Grill**<br>2. Kendall, Miami, FL<br>3. Salvadoran pupusas, grill, breakfast, party trays | [(786) 606-1159](https://wa.me/17866061159) (phone 305-271-3101) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/el-salvadoreno/ (v2, the flag) | `websites/TruongSon-demos/scrollcraft/builds/el-salvadoreno/` |
 | 4 | 1. **Gochón**<br>2. Doral, FL<br>3. Venezuelan pasapalos (tequeños, empanadas, pastelitos) by the piece or the party box | [(786) 670-5020](https://wa.me/17866705020) (phone 305-631-2248) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/gochon/ | `websites/TruongSon-demos/scrollcraft/builds/gochon/` |
 | 5 | 1. **Cantinho Mineiro**<br>2. Newark, NJ (Ironbound, 2 locations)<br>3. Brazilian comida mineira: buffet by the pound, churrasco, caldos, plates | [(862) 298-1264](https://wa.me/18622981264) (to confirm; phone 973-323-9372) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/cantinho-mineiro/ | `websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro/` |
-| 6 | 1. **Famous Princess African Kitchen**<br>2. Houston, TX<br>3. Nigerian kitchen: swallow and soup, rice and stew, day specials, catering | [(832) 419-5670](https://wa.me/18324195670) (phone 281-815-5443) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/famous-princess/ | `websites/TruongSon-demos/scrollcraft/builds/famous-princess/` |
 
 ### B
 
