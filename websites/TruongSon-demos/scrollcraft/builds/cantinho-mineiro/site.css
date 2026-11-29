@@ -1,0 +1,153 @@
+/* Cantinho Mineiro, the stove. 60 off-white ground, 30 the red of the pot in their Instagram avatar (name, headings,
+   prices), 10 the avatar's gold ring on the CTA only. The fire under the pot is a window onto their real churrasqueira. */
+:root {
+  --ground: #F6F5F2; --red: #B81D2B; --word: #B81D2B; --ink: #1F1715; --ink-2: #6B605B; --line: #E4E0DB; --card: #FFFFFF;
+  --tile: #E9E6E1; --gold: #D9A845; --gold-ink: #2A1A0E; --sh: 48 22 18;
+  --sans: "Manrope", system-ui, sans-serif; --serif: "DM Serif Display", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #120E0D; --word: #F0646B; --ink: #F3EEEA; --ink-2: #B0A5A0; --line: #2C2422; --card: #1B1514; --tile: #241C1A; --sh: 0 0 0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ground: #120E0D; --word: #F0646B; --ink: #F3EEEA; --ink-2: #B0A5A0; --line: #2C2422; --card: #1B1514; --tile: #241C1A; --sh: 0 0 0; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 500 1rem/1.5 var(--sans); overflow-x: hidden; }
+img { display: block; max-width: none; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3, p, dl, dd, ol, figure, blockquote { margin: 0; }
+h2 { font: 400 clamp(2rem, 3.3vw, 3.1rem)/1 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+h2 em, .lead em { font-style: normal; color: var(--word); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+:root[data-theme-now="dark"] :focus-visible { outline-color: var(--gold); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- bar: wordmark, CTA, theme toggle in the far corner ---- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 30; height: 66px; font-size: 16px; display: flex; align-items: center; gap: 12px; padding: 0 clamp(16px, 3.4vw, 48px); color: var(--ink); transition: color 0.3s; }
+.bar.on-fire { color: #fff; }
+.mark { text-decoration: none; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mark .av { width: 40px; height: 40px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgb(var(--sh) / 0.14), 0 6px 14px -8px rgb(var(--sh) / 0.6); }
+.mark b { font: 400 1.4rem/1 var(--serif); color: var(--word); white-space: nowrap; transition: color 0.3s; }
+.bar.on-fire .mark b { color: #fff; }
+.bar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.bar.on-fire .lg-theme-btn { color: #fff; }
+@media (max-width: 420px) { .mark b { font-size: 1.12rem; } }
+@media (max-width: 380px) { .mark b { display: none; } }
+
+/* ---- the one action: gold pill, light sweep, typing WhatsApp bubble ---- */
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--gold); color: var(--gold-ink); font: 800 0.95rem/1 var(--sans); text-decoration: none; white-space: nowrap;
+  position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 10px 24px -12px rgb(var(--sh) / 0.6); }
+.cta .wa { width: 20px; height: 20px; flex: none; }
+.cta .wa .d { fill: currentColor; transform-box: fill-box; transform-origin: center; animation: wa-type 1.4s ease-in-out infinite; }
+.cta .wa .d2 { animation-delay: 0.16s; } .cta .wa .d3 { animation-delay: 0.32s; }
+@keyframes wa-type { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-1.6px); opacity: 1; } }
+.cta::after { content: ""; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: 0; width: 40%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.75) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg); animation: cta-sweep 4.2s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+@keyframes cta-sweep { 0%, 58% { transform: translateX(-160%) skewX(-18deg); } 86%, 100% { transform: translateX(330%) skewX(-18deg); } }
+.cta .lbl { position: relative; }
+.cta:active { transform: scale(0.97); }
+#cta.travel { position: fixed; left: 0; top: 0; z-index: 31; margin: 0; padding: 0 18px; }
+#cta.travel .opt { display: inline !important; }
+.cta-slot { height: 54px; margin-top: 18px; }
+@media (max-width: 420px) { .cta .opt { display: none; } .cta { padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { .cta::after, .cta .wa .d { animation: none; } }
+
+/* ---- the stage: fixed; the scroll only drives motion ---- */
+.stage { position: fixed; inset: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.spacer { height: 1000vh; }
+.stage > * { position: absolute; left: 0; top: 0; }
+
+/* the name, in their pot red */
+.word { z-index: 2; font: 400 200px/1 var(--serif); color: var(--word); white-space: nowrap; letter-spacing: -0.015em; transform-origin: 0 0; will-change: transform; }
+.word .ch { display: inline-block; transform-origin: 50% 100%; }
+
+/* hero copy */
+.hero-l { z-index: 6; width: min(400px, 28vw); will-change: transform; }
+.lead { font: 400 clamp(1.6rem, 2.3vw, 2.15rem)/1.05 var(--serif); }
+.sub { margin-top: 0.55rem; color: var(--ink-2); font-weight: 600; max-width: 40ch; }
+.hero-r { z-index: 6; width: max-content; display: grid; gap: 6px; text-align: right; will-change: transform; }
+.hero-r div { display: flex; gap: 12px; justify-content: flex-end; align-items: baseline; }
+.hero-r dt { font: 800 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.hero-r dd { font-weight: 700; }
+.hero-r a { font-weight: 800; }
+
+/* the fire: a window onto their churrasqueira photo. Feathered at the top (and the sides) while it is a strip of coals */
+.fire { z-index: 3; overflow: hidden; width: 100px; height: 100px; --rx: 420%; --ry: 420%;
+  -webkit-mask-image: radial-gradient(ellipse var(--rx) var(--ry) at 50% 100%, #000 30%, transparent 88%);
+  mask-image: radial-gradient(ellipse var(--rx) var(--ry) at 50% 100%, #000 30%, transparent 88%); background: #1a0f0a; }
+.fire img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.scrim { z-index: 4; width: 100px; height: 100px; pointer-events: none; background: linear-gradient(to top, rgb(14 8 6 / 0.82), rgb(14 8 6 / 0.55) 45%, rgb(14 8 6 / 0)); will-change: transform; }
+
+/* the pot: their red pot, cut along its rim and handles */
+.pot { z-index: 8; transform-origin: 0 0; will-change: transform; filter: drop-shadow(0 22px 24px rgb(var(--sh) / 0.34)); }
+:root[data-theme-now="dark"] .pot { filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.7)); }
+
+/* lists: names, what it is, price */
+.list { z-index: 6; width: min(560px, 44vw); transform-origin: 0 0; }
+.list h2 { margin-bottom: 0.5rem; will-change: transform; }
+.list .size { margin-bottom: 0.7rem; color: var(--ink-2); font-weight: 700; will-change: transform; }
+.list .size b { font: 400 1.15rem/1 var(--serif); color: var(--word); font-weight: 400; }
+.list ol { list-style: none; padding: 0; display: grid; }
+.list li { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: baseline; padding: 0.5rem 0; border-top: 1px solid var(--line); will-change: transform; }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list .n { display: grid; }
+.list .n b { font-weight: 800; font-size: 1.04rem; line-height: 1.25; }
+.list .n small { color: var(--ink-2); font-weight: 600; font-size: 0.84rem; }
+.list .p { font: 400 1.25rem/1 var(--serif); color: var(--word); white-space: nowrap; }
+.list .p i { font-style: normal; color: var(--ink-2); margin: 0 0.3em; font-size: 0.85em; }
+.list.compact h2 { font-size: 1.8rem; }
+.list.compact .size { margin-bottom: 0.4rem; font-size: 0.86rem; }
+.list.compact li { padding: 0.3rem 0; gap: 10px; }
+.list.compact .n b { font-size: 0.92rem; }
+.list.compact .n small { font-size: 0.74rem; }
+.list.compact .p { font-size: 1.04rem; }
+
+/* the peak's copy, on the fire */
+.peak { z-index: 6; width: min(520px, 40vw); color: #fff; will-change: transform; }
+.peak h2 { color: #fff; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 0.98; margin-bottom: 0.8rem; text-shadow: 0 2px 24px rgb(0 0 0 / 0.35); }
+.peak h2 em { color: var(--gold); }
+.peak p { font-weight: 600; font-size: 1.08rem; color: rgb(255 255 255 / 0.9); max-width: 36ch; }
+
+/* the buffet */
+.buf { z-index: 6; width: min(620px, 50vw); will-change: transform; }
+.buf h2 { font-size: clamp(2.4rem, 4vw, 3.8rem); margin-bottom: 0.5rem; }
+.buf p { color: var(--ink-2); font-weight: 600; max-width: 46ch; }
+.quote { z-index: 6; width: min(520px, 40vw); will-change: transform; border-top: 2px solid var(--word); padding-top: 12px; }
+.quote p { font: 400 1.35rem/1.22 var(--serif); color: var(--ink); }
+.quote cite { display: block; margin-top: 6px; font: 700 0.8rem/1.3 var(--sans); font-style: normal; color: var(--ink-2); }
+.buf.compact h2 { font-size: 2.1rem; }
+.buf.compact p { font-size: 0.9rem; line-height: 1.35; }
+.quote.compact p { font-size: 1.05rem; }
+
+/* the ribbon: their trays, then their plates */
+.ribbon { z-index: 5; width: 0; height: 0; }
+.tile { position: absolute; left: 0; top: 0; margin: 0; overflow: hidden; border-radius: 16px; background: var(--tile); transform-origin: 0 0; will-change: transform;
+  box-shadow: 0 24px 44px -30px rgb(var(--sh) / 0.8); }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the close */
+.close { z-index: 7; width: min(640px, 48vw); transform-origin: 0 0; }
+.close .open { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; background: var(--red); color: #fff; font: 800 0.8rem/1.2 var(--sans); }
+:root[data-theme-now="dark"] .close .open { background: var(--word); color: #120E0D; }
+.close h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+.close .story { margin: 10px 0 18px; color: var(--ink-2); font-weight: 600; }
+.locs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.loc { padding: 16px 18px 18px; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px -32px rgb(var(--sh) / 0.6); will-change: transform; }
+.loc h3 { font: 400 1.5rem/1.1 var(--serif); color: var(--word); margin-bottom: 6px; }
+.loc p { font-size: 0.92rem; font-weight: 600; color: var(--ink-2); }
+.loc p a { color: var(--ink); font-weight: 800; }
+.close.compact .open { margin-bottom: 8px; font-size: 0.74rem; }
+.close.compact h2 { font-size: 1.85rem; }
+.close.compact .story { margin: 6px 0 10px; font-size: 0.84rem; line-height: 1.35; }
+.close.compact .locs { grid-template-columns: 1fr; gap: 8px; }
+.close.compact .loc { padding: 10px 14px 12px; border-radius: 16px; }
+.close.compact .loc h3 { font-size: 1.2rem; margin-bottom: 2px; }
+.close.compact .loc p { font-size: 0.8rem; line-height: 1.35; }
+.close.compact .cta-slot { height: 48px; margin-top: 10px; }
+
+.demo { position: fixed; z-index: 3; right: 14px; bottom: 8px; margin: 0; font: 600 0.68rem/1.3 var(--sans); color: var(--ink-2); opacity: 0.8; pointer-events: none; }
+.demo.on-fire { color: rgb(255 255 255 / 0.75); }
+@media (max-width: 760px) { .demo { left: 16px; right: auto; bottom: 4px; font-size: 0.6rem; } }

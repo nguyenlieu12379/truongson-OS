@@ -156,6 +156,42 @@
         "4519"
       ],
       "port": 4519
+    },
+    {
+      "name": "famous-princess",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/skills/site-building/scripts/serve.mjs",
+        "--root",
+        "websites/TruongSon-demos/scrollcraft/builds/famous-princess",
+        "--port",
+        "4520"
+      ],
+      "port": 4520
+    },
+    {
+      "name": "casa-honduras",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/skills/site-building/scripts/serve.mjs",
+        "--root",
+        "websites/TruongSon-demos/scrollcraft/builds/casa-honduras",
+        "--port",
+        "4521"
+      ],
+      "port": 4521
+    },
+    {
+      "name": "cantinho-mineiro",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/skills/site-building/scripts/serve.mjs",
+        "--root",
+        "websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro",
+        "--port",
+        "4523"
+      ],
+      "port": 4523
     }
   ]
 }

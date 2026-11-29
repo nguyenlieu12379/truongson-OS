@@ -13,6 +13,7 @@ name: Deploy websites to GitHub Pages
 # /cb-bakery/ -> websites/TruongSon-demos/scrollcraft/builds/cb-bakery (prospect demo, scroll-craft, noindex)
 # /estacao-do-pao/ -> websites/TruongSon-demos/scrollcraft/builds/estacao-do-pao (prospect demo, scroll-craft, noindex)
 # /famous-princess/ -> websites/TruongSon-demos/scrollcraft/builds/famous-princess (prospect demo, scroll-craft, noindex)
+# /cantinho-mineiro/ -> websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro (prospect demo, scroll-craft, noindex)
 # /             -> a plain list of the approved sites (no primary demo, noindex)
 # Every push to main that touches these paths redeploys all sites.
 
@@ -81,6 +82,9 @@ jobs:
           mkdir -p _site/famous-princess
           cp -R websites/TruongSon-demos/scrollcraft/builds/famous-princess/. _site/famous-princess/
           rm -rf _site/famous-princess/README.md _site/famous-princess/BRIEF.md _site/famous-princess/PREFS.md _site/famous-princess/RESEARCH.md _site/famous-princess/assets/source _site/famous-princess/lab
+          mkdir -p _site/cantinho-mineiro
+          cp -R websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro/. _site/cantinho-mineiro/
+          rm -rf _site/cantinho-mineiro/README.md _site/cantinho-mineiro/BRIEF.md _site/cantinho-mineiro/PREFS.md _site/cantinho-mineiro/RESEARCH.md _site/cantinho-mineiro/assets/source _site/cantinho-mineiro/lab _site/cantinho-mineiro/.gitignore
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">
@@ -103,6 +107,7 @@ jobs:
             <li><a href="cb-bakery/">CB Bakery</a></li>
             <li><a href="estacao-do-pao/">Estação do Pão</a></li>
             <li><a href="famous-princess/">Famous Princess African Kitchen</a></li>
+            <li><a href="cantinho-mineiro/">Cantinho Mineiro</a></li>
           </ul>
           HTML
           touch _site/.nojekyll

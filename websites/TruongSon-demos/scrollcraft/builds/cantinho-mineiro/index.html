@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F5F2">
+<title>Cantinho Mineiro · Comida mineira, buffet and churrasco in Newark</title>
+<meta name="description" content="Comida mineira in the Ironbound: buffet by the pound, churrasco off the fire, caldos and plates. 174 Wilson Ave and 51 Niagara St, Newark. Every day 11 AM to 10 PM. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/pot.webp">
+<link rel="preload" as="image" href="assets/fire.webp">
+<!-- liquid-glass: paste into <head>, before any stylesheet that reads
+     data-theme. Inline on purpose: the toggle must not depend on a cached
+     external script. Edit the three values in CONFIG.
+
+     Needs in the page:
+       - CSS tokens for both themes (see liquid-glass.css, "Theme tokens")
+       - a button with class "lg-theme-btn" (markup in 03-liquid-glass.md)
+       - liquid-glass.css loaded
+
+     What it does:
+       - applies the saved theme before first paint (no flash)
+       - toggle click: the new theme grows as a circle out of the button, its
+         edge a glass lens that bends the page behind it (View Transitions +
+         SVG displacement, Chromium/Safari 18+); otherwise a colour fade;
+         reduced motion switches instantly -->
+<script>
+(function (d) {
+  var CONFIG = {
+    key: "cantinho-mineiro-theme",            // localStorage key, unique per site
+    colors: { light: "#F6F5F2", dark: "#120E0D" },   // <meta name=theme-color> per theme
+    duration: 1400                // ms for the glass sweep. 1400 reads as deliberate; 4000-7000 as a show
+  };
+  d.classList.add("js");
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var t = null; try { t = localStorage.getItem(CONFIG.key); } catch (e) {}
+  if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+  function now() { var x = d.getAttribute("data-theme"); return x ? x : (mq.matches ? "dark" : "light"); }
+  function render() {
+    var dark = now() === "dark";
+    d.setAttribute("data-theme-now", dark ? "dark" : "light");
+    document.querySelectorAll(".lg-theme-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); });
+    if (d.hasAttribute("data-theme")) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", CONFIG.colors[dark ? "dark" : "light"]); });
+  }
+  function apply(next) {
+    d.setAttribute("data-theme", next);
+    try { localStorage.setItem(CONFIG.key, next); } catch (e) {}
+    render();
+  }
+  render();
+  document.addEventListener("DOMContentLoaded", render);
+  if (mq.addEventListener) mq.addEventListener("change", render); else if (mq.addListener) mq.addListener(render);
+
+  // ---- the glass sweep --------------------------------------------------
+  var SVGNS = "http://www.w3.org/2000/svg", filters = null;
+  function ensureFilters() {
+    if (filters) return filters;
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+    svg.innerHTML =
+      '<filter id="lg-sweep-new" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage id="lg-sweep-map-new" x="0" y="0" width="1" height="1" preserveAspectRatio="none" color-interpolation-filters="sRGB" result="map"/>' +
+      '<feDisplacementMap id="lg-sweep-dm-new" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" color-interpolation-filters="sRGB" result="bent"/>' +
+      '<feColorMatrix in="map" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0.85 0 0" result="rim"/>' +
+      '<feMerge><feMergeNode in="bent"/><feMergeNode in="rim"/></feMerge></filter>' +
+      '<filter id="lg-sweep-old" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage id="lg-sweep-map-old" x="0" y="0" width="1" height="1" preserveAspectRatio="none" color-interpolation-filters="sRGB" result="map"/>' +
+      '<feDisplacementMap id="lg-sweep-dm-old" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" color-interpolation-filters="sRGB"/></filter>';
+    document.body.appendChild(svg);
+    return (filters = {
+      maps: [document.getElementById("lg-sweep-map-new"), document.getElementById("lg-sweep-map-old")],
+      dms: [document.getElementById("lg-sweep-dm-new"), document.getElementById("lg-sweep-dm-old")]
+    });
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glassSwitch(next, cx, cy) {
+    var f = ensureFilters(), W = innerWidth, H = innerHeight, DUR = CONFIG.duration;
+    var band = Math.max(54, Math.min(130, Math.min(W, H) * 0.11)), push = band * 0.42, S = push * 2.2;
+    var end = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + band;
+    var k = W > 900 ? 5 : 4, mw = Math.ceil(W / k), mh = Math.ceil(H / k);
+    var cv = document.createElement("canvas"); cv.width = mw; cv.height = mh;
+    var g = cv.getContext("2d"), img = g.createImageData(mw, mh), px = img.data;
+    f.maps.forEach(function (m) { m.setAttribute("width", W); m.setAttribute("height", H); });
+    f.dms.forEach(function (m) { m.setAttribute("scale", S.toFixed(1)); });
+    function paint(rad) {
+      for (var y = 0; y < mh; y++) {
+        var dy = y * k + k / 2 - cy;
+        for (var x = 0; x < mw; x++) {
+          var dx = x * k + k / 2 - cx, i = (y * mw + x) * 4;
+          var dd = Math.sqrt(dx * dx + dy * dy) || 1, u = (dd - rad) / band, R = 128, G = 128, B = 0;
+          if (u > -1 && u < 1) {
+            var bump = 1 - u * u; bump *= bump;
+            var m = push * bump;
+            R = 128 - (dx / dd) * m / S * 255; G = 128 - (dy / dd) * m / S * 255;
+            var hh = (u + 0.06) / 0.07;
+            B = Math.min(255, 150 * Math.exp(-hh * hh) + 40 * bump);   // bright rim
+          }
+          px[i] = R; px[i + 1] = G; px[i + 2] = B; px[i + 3] = 255;
+        }
+      }
+      g.putImageData(img, 0, 0);
+      var url = cv.toDataURL();
+      f.maps.forEach(function (m) { m.setAttribute("href", url); });
+    }
+    d.style.setProperty("--lg-x", cx + "px"); d.style.setProperty("--lg-y", cy + "px"); d.style.setProperty("--lg-r", "0px");
+    paint(-band);
+    d.classList.add("lg-sweeping");
+    var vt = document.startViewTransition(function () { apply(next); });
+    vt.ready.then(function () {
+      // no-op animation keeps the transition alive; frames are driven below
+      d.animate({ opacity: [1, 1] }, { duration: DUR, pseudoElement: "::view-transition-new(root)" });
+      var t0 = performance.now();
+      (function frame(t) {
+        var p = Math.min(1, (t - t0) / DUR), rad = ease(p) * end;
+        d.style.setProperty("--lg-r", rad + "px"); paint(rad);
+        if (p < 1) requestAnimationFrame(frame);
+      })(t0);
+    }).catch(function () {});
+    function done() { d.classList.remove("lg-sweeping"); ["--lg-x", "--lg-y", "--lg-r"].forEach(function (v) { d.style.removeProperty(v); }); }
+    vt.finished.then(done, done);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".lg-theme-btn");
+    if (!btn) return;
+    var next = now() === "dark" ? "light" : "dark";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(next); return; }
+    if (document.startViewTransition) {
+      var r = btn.getBoundingClientRect();
+      glassSwitch(next, r.left + r.width / 2, r.top + r.height / 2);
+      return;
+    }
+    d.classList.add("lg-fading"); apply(next);
+    setTimeout(function () { d.classList.remove("lg-fading"); }, 760);
+  });
+})(document.documentElement);
+</script>
+
+<link rel="stylesheet" href="liquid-glass.css?v=6">
+<link rel="stylesheet" href="site.css?v=6">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Cantinho Mineiro"><img class="av" src="assets/avatar.webp" alt="" width="148" height="148"><b>Cantinho Mineiro</b></a>
+  <div class="bar-end">
+    <a class="cta" id="cta" href="https://wa.me/18622981264?text=Ol%C3%A1%21%20I%27d%20like%20to%20order%20from%20Cantinho%20Mineiro." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="d d1" cx="8.4" cy="12" r="1.15"/><circle class="d d2" cx="12" cy="12" r="1.15"/><circle class="d d3" cx="15.6" cy="12" r="1.15"/></svg><span class="lbl">Order<span class="opt"> on WhatsApp</span></span></a>
+    <button class="lg-theme-btn" type="button" aria-pressed="false" aria-label="Dark mode">
+      <svg class="lg-i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="lg-i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="stage" id="stage">
+    <h1 class="sr">Cantinho Mineiro, comida mineira, buffet by the pound and churrasco in the Ironbound, Newark, NJ</h1>
+    <p class="word" id="w1" aria-hidden="true"><span class="ch">C</span><span class="ch">a</span><span class="ch">n</span><span class="ch">t</span><span class="ch">i</span><span class="ch">n</span><span class="ch">h</span><span class="ch">o</span></p>
+    <p class="word" id="w2" aria-hidden="true"><span class="ch">M</span><span class="ch">i</span><span class="ch">n</span><span class="ch">e</span><span class="ch">i</span><span class="ch">r</span><span class="ch">o</span></p>
+
+    <div class="hero-l" id="heroL">
+      <p class="lead">Comida mineira in the <em>Ironbound.</em></p>
+      <p class="sub">Buffet by the pound and churrasco off the fire, every day 11 to 10. Free delivery in the Ironbound.</p>
+    </div>
+    <dl class="hero-r" id="heroR">
+      <div><dt>Today</dt><dd class="open-now">Open daily, 11 AM to 10 PM</dd></div>
+      <div><dt>Call</dt><dd><a href="tel:+19733239372">(973) 323-9372</a></dd></div>
+      <div><dt>Rated</dt><dd>4.0 on Google, 334 reviews</dd></div>
+    </dl>
+
+    <div class="fire" id="fire"><img src="assets/fire.webp" alt="Their churrasqueira: picanha and skewers turning over open coals" fetchpriority="high"></div>
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <img class="pot" id="pot" src="assets/pot.webp" alt="Mandioca com carne in their red pot" fetchpriority="high">
+
+    <section class="list soups" id="soups" aria-labelledby="spH">
+      <h2 id="spH">Caldos, hot <em>from the pot.</em></h2>
+      <p class="size">Small <b>$7</b> · Large <b>$10</b></p>
+      <ol>
+        <li><span class="n"><b>Mandioca com carne</b><small>yuca and beef</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Caldo de feijão</b><small>bean soup, mineiro style</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Canja de galinha</b><small>chicken and rice</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Caldo verde</b><small>potato, collards, sausage</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Macarrão com carne</b><small>noodle soup, or with chicken</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Sopa de ervilha</b><small>split pea with bacon</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Vegetais com frango</b><small>vegetables, or with beef</small></span><span class="p">$7<i>/</i>$10</span></li>
+        <li><span class="n"><b>Sopa da imunidade</b><small>the house special</small></span><span class="p">$8<i>/</i>$10</span></li>
+      </ol>
+    </section>
+
+    <section class="peak" id="peak" aria-labelledby="pkH">
+      <h2 id="pkH">Churrasco, <em>off the fire.</em></h2>
+      <p>Picanha, linguiça and chicken turn over real coals all day. Take it home: marmita de churrasco, $22.</p>
+    </section>
+
+    <section class="buf" id="buf" aria-labelledby="bfH">
+      <h2 id="bfH">Buffet <em>by the pound.</em></h2>
+      <p>Homemade mineiro dishes, salads and churrasco, every day. Fill your plate, pay by weight.</p>
+    </section>
+    <blockquote class="quote" id="quote"><p>&ldquo;It&rsquo;s a buffet but you pay by the weight. You&rsquo;ll understand once you fill up your first plate, it&rsquo;s totally worth it.&rdquo;</p><cite>Gabriel, Google review</cite></blockquote>
+
+    <div class="ribbon" id="ribbon">
+    <figure class="tile" data-i="0"><img src="assets/tray1.webp" alt="Collards, eggs, sausage and torresmo, with a tomato rose, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="1"><img src="assets/tray2.webp" alt="Roast potatoes and peppers, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="2"><img src="assets/tray3.webp" alt="Potato salad under onion flowers, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="3"><img src="assets/tray4.webp" alt="Collards, beans and crackling, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="4"><img src="assets/tray5.webp" alt="Fish with lemon, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="5"><img src="assets/tray6.webp" alt="Carrot salad with potato sticks, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="6"><img src="assets/tray7.webp" alt="Collards, sausage and torresmo, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="7"><img src="assets/tray8.webp" alt="Chicken salad with potato sticks, on their buffet" decoding="async"></figure>
+    <figure class="tile" data-i="8"><img src="assets/tray9.webp" alt="Baked pasta with a tomato rose, on their buffet" decoding="async"></figure>
+    <figure class="tile plate" data-i="0"><img src="assets/plate1.webp" alt="Steak with onions, rice, fries and salad, on their engraved table" decoding="async"></figure>
+    <figure class="tile plate" data-i="1"><img src="assets/plate2.webp" alt="Chicken parm with rice, on their engraved table" decoding="async"></figure>
+    <figure class="tile plate" data-i="2"><img src="assets/plate3.webp" alt="Pork with onions, rice and salad, on their engraved table" decoding="async"></figure>
+    </div>
+
+    <section class="list carte" id="carte" aria-labelledby="ctH">
+      <h2 id="ctH">À la carte, <em>from $22.</em></h2>
+      <ol>
+        <li><span class="n"><b>Tutu à mineira</b><small>bean purée, the Minas classic</small></span><span class="p">$28</span></li>
+        <li><span class="n"><b>Feijoada</b><small>black beans and pork</small></span><span class="p">$25</span></li>
+        <li><span class="n"><b>Bife acebolado</b><small>steak with onions</small></span><span class="p">$25</span></li>
+        <li><span class="n"><b>Bife a cavalo</b><small>steak, egg on top</small></span><span class="p">$25</span></li>
+        <li><span class="n"><b>Picadinho de carne</b><small>beef stew, diced</small></span><span class="p">$25</span></li>
+        <li><span class="n"><b>Estrogonofe de carne</b><small>beef stroganoff</small></span><span class="p">$25</span></li>
+        <li><span class="n"><b>Frango à parmegiana</b><small>chicken parm</small></span><span class="p">$24</span></li>
+        <li><span class="n"><b>Frango grelhado</b><small>grilled chicken</small></span><span class="p">$22</span></li>
+        <li><span class="n"><b>Filé de peixe</b><small>breaded fish fillet</small></span><span class="p">$22</span></li>
+        <li><span class="n"><b>Marmita de churrasco</b><small>mixed churrasco to go</small></span><span class="p">$22</span></li>
+      </ol>
+    </section>
+
+    <section class="close" id="close" aria-labelledby="clH">
+      <p class="open open-now">Open daily, 11 AM to 10 PM</p>
+      <h2 id="clH">Two kitchens <em>in the Ironbound.</em></h2>
+      <p class="story">Free delivery in the Ironbound. Hillside, Elizabeth and Kearny for a fee.</p>
+      <div class="locs">
+        <div class="loc"><h3>Wilson Ave</h3><p>174 Wilson Ave, Newark, NJ 07105</p><p><a href="tel:+19733239372">(973) 323-9372</a></p><p>Daily 11 AM to 10 PM · <a href="https://www.google.com/maps/search/?api=1&amp;query=Cantinho+Mineiro+174+Wilson+Ave+Newark+NJ" target="_blank" rel="noopener">Directions</a></p></div>
+        <div class="loc"><h3>Niagara St</h3><p>51 Niagara St, Newark, NJ 07105</p><p><a href="tel:+19732300913">(973) 230-0913</a></p><p>Daily 11 AM to 10 PM · <a href="https://www.google.com/maps/search/?api=1&amp;query=Cantinho+Mineiro+2+51+Niagara+St+Newark+NJ" target="_blank" rel="noopener">Directions</a></p></div>
+      </div>
+      <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="spacer" id="spacer" aria-hidden="true"></div>
+</main>
+<p class="demo">Demo site. Photos from Cantinho Mineiro&rsquo;s own Instagram.</p>
+<script>window.SIZES = {"pot": [771, 791], "fire": [1080, 1920], "avatar": [148, 148], "tray1": [760, 570], "tray2": [760, 570], "tray3": [760, 570], "tray4": [760, 570], "tray5": [760, 570], "tray6": [760, 570], "tray7": [760, 570], "tray8": [760, 570], "tray9": [760, 570], "plate1": [760, 950], "plate2": [760, 950], "plate3": [760, 950]};</script>
+<script src="liquid-glass.js?v=6" defer></script>
+<script src="site.js?v=6" defer></script>
+</body>
+</html>

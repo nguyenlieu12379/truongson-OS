@@ -1,0 +1,21 @@
+# raw Instagram pulls: only the photos the page uses are kept in git (see assets/source/SOURCES.md)
+assets/source/ig/*.jpg
+!assets/source/ig/011.jpg
+!assets/source/ig/158.jpg
+!assets/source/ig/016.jpg
+!assets/source/ig/014.jpg
+!assets/source/ig/021.jpg
+!assets/source/ig/042.jpg
+!assets/source/ig/099.jpg
+!assets/source/ig/019.jpg
+!assets/source/ig/095.jpg
+!assets/source/ig/044.jpg
+!assets/source/ig/017.jpg
+!assets/source/ig/046.jpg
+!assets/source/ig/101.jpg
+!assets/source/ig/047.jpg
+assets/source/ig-avatar-shot.png
+lab/shots/
+lab/cuts/
+lab/lg-verify/
+lab/cand-*.jpg
