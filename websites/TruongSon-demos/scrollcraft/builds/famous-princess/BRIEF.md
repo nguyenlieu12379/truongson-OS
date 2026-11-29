@@ -51,6 +51,13 @@ Authored silence: the beat after the soups list (about 3% of scroll) holds still
 ## Fingerprint gate
 Plain bar (nav) and the centred cutout hero match earlier rows by standing preference. Grammar (the pair), act shape (plate > pair > roll > ring > specials > thread), close (a WhatsApp thread, not a card) and signature (the round table served around the swallow) differ from every row: 4 of 6 against each. ~10vh, 6 scenes.
 
+## S pass (2026-11-29, Son: "learn the design from tardes, cb bakery, cardamom and try to raise the rank of this site to S")
+What the three S builds share and this one lacked, and what changed:
+- Real cutouts mid-page (Tardes plates, CB pastries). Added their jollof plate and whole peppered tilapia (same studio shoot as the hero) as a "Rice and fish" beat; the tilapia then carries the day specials instead of a photo frame.
+- Brand character in the type (Tardes copies its logo's letters). The word is now set like their logo: gold faces with a solid brown depth. One accent word per heading in the same gold ("Pick a *swallow.*", "Rice and *fish.*").
+- Labels pinned to the food (Tardes, CB). Pins draw out of the hero plate (pounded yam, egusi, assorted meat) and the two studio plates.
+- Kept: the pair grammar, the round-table peak, the WhatsApp-thread close.
+
 ## How it avoids FAILURES.md
 - Not "picture + text column" all the way: centre hero, two frames with list between, one big frame + list, a full ring with the yam in the middle, a tall frame + day list, a chat thread with the plate.
 - Colours: their avatar bronze and red at full strength; ground a neutral off-white; no blurred photo backgrounds.

@@ -13,7 +13,7 @@ websites/
 
 ## Sites
 
-Ranked S, A, B, C by Son and Truong (2026-11-27; Sweets by Carla G up to S and Pakachi Kitchen down to A, Cardamom S, Gochón down to A, Estação do Pão high A, Son, 2026-11-28). The rank replaces the old Best, Normal and Failures tiers, and the same rank is the lead's status in `prospects/leads.csv` (`built-S`, `built-A`, `built-B`, `built-C`). No primary demo; pick the one that fits the prospect, highest rank first.
+Ranked S, A, B, C by Son and Truong (2026-11-27; Sweets by Carla G up to S and Pakachi Kitchen down to A, Cardamom S, Gochón down to A, Estação do Pão high A, Son, 2026-11-28; Famous Princess A, Son, 2026-11-29). The rank replaces the old Best, Normal and Failures tiers, and the same rank is the lead's status in `prospects/leads.csv` (`built-S`, `built-A`, `built-B`, `built-C`). No primary demo; pick the one that fits the prospect, highest rank first.
 
 ### S
 
@@ -39,6 +39,7 @@ Strong and live, one step below S.
 | 3 | 1. **El Salvadoreño Restaurant & Grill**<br>2. Kendall, Miami, FL<br>3. Salvadoran pupusas, grill, breakfast, party trays | [(786) 606-1159](https://wa.me/17866061159) (phone 305-271-3101) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/el-salvadoreno/ (v2, the flag) | `websites/TruongSon-demos/scrollcraft/builds/el-salvadoreno/` |
 | 4 | 1. **Gochón**<br>2. Doral, FL<br>3. Venezuelan pasapalos (tequeños, empanadas, pastelitos) by the piece or the party box | [(786) 670-5020](https://wa.me/17866705020) (phone 305-631-2248) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/gochon/ | `websites/TruongSon-demos/scrollcraft/builds/gochon/` |
 | 5 | 1. **Cantinho Mineiro**<br>2. Newark, NJ (Ironbound, 2 locations)<br>3. Brazilian comida mineira: buffet by the pound, churrasco, caldos, plates | [(862) 298-1264](https://wa.me/18622981264) (to confirm; phone 973-323-9372) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/cantinho-mineiro/ | `websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro/` |
+| 6 | 1. **Famous Princess African Kitchen**<br>2. Houston, TX<br>3. Nigerian kitchen: swallow and soup, rice and stew, day specials, catering | [(832) 419-5670](https://wa.me/18324195670) (phone 281-815-5443) | Live (noindex) at https://nguyenlieu12379.github.io/truongson-OS/famous-princess/ | `websites/TruongSon-demos/scrollcraft/builds/famous-princess/` |
 
 ### B
 

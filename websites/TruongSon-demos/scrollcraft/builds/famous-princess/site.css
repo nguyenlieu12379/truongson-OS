@@ -2,14 +2,14 @@
    (word, prices, accents), 10 the avatar's red ring on the CTA only. Round frames are pot tops and plates seen from above. */
 :root {
   --ground: #F6F5F1; --word: #7A4B1E; --ink: #23180F; --ink-2: #6B6158; --line: #E3E0DA; --card: #FFFFFF;
-  --disc: #E9E6E0; --red: #C3312E; --red-ink: #FFFFFF; --out: #F2E6D6; --sh: 40 26 12;
+  --disc: #E9E6E0; --gold: #C08A36; --depth: #5A3613; --red: #C3312E; --red-ink: #FFFFFF; --out: #F2E6D6; --sh: 40 26 12;
   --sans: "Figtree", system-ui, sans-serif; --cond: "Antonio", "Arial Narrow", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ground: #100E0C; --word: #E2BE8A; --ink: #F3EEE8; --ink-2: #ABA196; --line: #2A251F; --card: #1B1713; --disc: #221D18; --out: #3A2C1C; --sh: 0 0 0; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --ground: #100E0C; --word: #E2BE8A; --ink: #F3EEE8; --ink-2: #ABA196; --line: #2A251F; --card: #1B1713; --disc: #221D18; --gold: #E0B568; --depth: #5E3A16; --out: #3A2C1C; --sh: 0 0 0; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --ground: #100E0C; --word: #E2BE8A; --ink: #F3EEE8; --ink-2: #ABA196; --line: #2A251F; --card: #1B1713; --disc: #221D18; --out: #3A2C1C; --sh: 0 0 0; color-scheme: dark; }
+:root[data-theme="dark"] { --ground: #100E0C; --word: #E2BE8A; --ink: #F3EEE8; --ink-2: #ABA196; --line: #2A251F; --card: #1B1713; --disc: #221D18; --gold: #E0B568; --depth: #5E3A16; --out: #3A2C1C; --sh: 0 0 0; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -18,6 +18,7 @@ img { display: block; max-width: none; }
 a { color: inherit; text-underline-offset: 3px; }
 h1, h2, h3, p, dl, dd, ol, figure, blockquote { margin: 0; }
 h2 { font: 700 clamp(2rem, 3.3vw, 3.1rem)/1 var(--cond); text-transform: uppercase; letter-spacing: 0.005em; color: var(--ink); }
+h2 em, h3 em { font-style: normal; color: var(--gold); text-shadow: 0.03em 0.03em 0 var(--depth); }
 :focus-visible { outline: 2px solid var(--word); outline-offset: 3px; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -51,11 +52,13 @@ h2 { font: 700 clamp(2rem, 3.3vw, 3.1rem)/1 var(--cond); text-transform: upperca
 
 /* ---- the stage: fixed; the scroll only drives motion ---- */
 .stage { position: fixed; inset: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.spacer { height: 1000vh; }
+.spacer { height: 1150vh; }
 .stage > * { position: absolute; left: 0; top: 0; }
 
 /* the brand word, tall like the letters of their logo */
-.word { z-index: 2; font: 700 200px/1 var(--cond); color: var(--word); white-space: nowrap; letter-spacing: 0.01em; will-change: transform; }
+.word { z-index: 2; font: 700 200px/1 var(--cond); color: var(--gold);
+  /* the 3D letters of their logo: gold faces, a solid brown depth to the lower right, then a soft cast */
+  text-shadow: 0.006em 0.006em 0 var(--depth), 0.012em 0.012em 0 var(--depth), 0.018em 0.018em 0 var(--depth), 0.024em 0.024em 0 var(--depth), 0.03em 0.03em 0 var(--depth), 0.04em 0.06em 0.05em rgb(var(--sh) / 0.25); white-space: nowrap; letter-spacing: 0.01em; will-change: transform; }
 .word .ch { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
 .word .bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .w-top, .w-bot { z-index: 2; font: 600 40px/1 var(--cond); text-transform: uppercase; color: var(--word); white-space: nowrap; letter-spacing: 0.04em; will-change: transform; }
@@ -197,3 +200,38 @@ h2 { font: 700 clamp(2rem, 3.3vw, 3.1rem)/1 var(--cond); text-transform: upperca
   .tag b { font-size: 0.74rem; }
   .tag span { font-size: 0.86rem; }
 }
+
+/* the hero plate's own copy, once the word has gone */
+.plate-copy { z-index: 6; width: min(420px, 30vw); will-change: transform; }
+.plate-copy h2 { margin-bottom: 0.5rem; }
+.plate-copy p { color: var(--ink-2); font-weight: 600; }
+.plate-copy .pr { color: var(--word); font: 600 1.35rem/1 var(--cond); }
+@media (max-width: 760px) { .plate-copy { width: calc(100vw - 32px); } .plate-copy h2 { font-size: 1.8rem; } .plate-copy p { font-size: 0.9rem; } }
+
+/* pins: a dot on the food, a line drawn out of it, the name at its end */
+.pin { position: absolute; left: 0; top: 0; z-index: 13; width: 0; height: 0; margin: 0; pointer-events: none; }
+.pin .dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 3px var(--word), 0 4px 10px rgb(0 0 0 / 0.35); will-change: transform; }
+.pin .ln { position: absolute; left: 0; top: -1px; height: 2px; width: 100px; background: var(--word); transform-origin: 0 50%; will-change: transform; }
+.pin .pill { position: absolute; left: 0; top: 0; display: grid; padding: 9px 15px 10px; border-radius: 16px; background: var(--card); white-space: nowrap;
+  box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.55), inset 0 0 0 1px var(--line); will-change: transform; }
+.pin .pill b { font: 800 1.08rem/1.15 var(--sans); }
+.pin .pill span { font: 600 1.12rem/1.1 var(--cond); color: var(--word); }
+@media (max-width: 760px) { .pin .pill { padding: 5px 10px 6px; } .pin .pill b { font-size: 0.78rem; } .pin .pill span { font-size: 0.84rem; } }
+
+/* the studio plates: jollof, the whole tilapia */
+.cut { z-index: 9; height: auto; transform-origin: 0 0; will-change: transform; filter: drop-shadow(0 18px 20px rgb(var(--sh) / 0.22)); }
+:root[data-theme-now="dark"] .cut { filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.7)); }
+#fish { z-index: 10; }
+.cut-sh { z-index: 8; width: 100px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--sh) / 0.26), rgb(var(--sh) / 0)); will-change: transform; }
+
+.rice { z-index: 6; width: min(380px, 27vw); transform-origin: 0 0; }
+.rice h2 { margin-bottom: 0.35rem; will-change: transform; }
+.rice .note { color: var(--ink-2); font-weight: 600; margin-bottom: 0.7rem; will-change: transform; }
+.rice ol { list-style: none; padding: 0; display: grid; }
+.rice li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 0.5rem 0; border-top: 1px solid var(--line); font-weight: 800; will-change: transform; }
+.rice li:last-child { border-bottom: 1px solid var(--line); }
+.rice .p { font: 600 1.25rem/1 var(--cond); color: var(--word); }
+.rice.compact h2 { font-size: 1.6rem; }
+.rice.compact .note { font-size: 0.8rem; margin-bottom: 0.3rem; }
+.rice.compact li { padding: 0.22rem 0; font-size: 0.82rem; }
+.rice.compact .p { font-size: 1rem; }

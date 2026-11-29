@@ -25,7 +25,7 @@ for k, (n, cx, cy, r) in CIRCLES.items():
 im = Image.open(G.format("012")).convert("RGB"); im.thumbnail((1000, 1400), Image.LANCZOS)
 im.save("assets/friday.webp", quality=84, method=6); sizes["friday"] = list(im.size)
 # cutouts
-for k, w in (("plate", 774), ("yam", 620)):
+for k, w in (("plate", 774), ("yam", 620), ("jollof", 1000), ("fish", 1100)):
     im = Image.open(f"lab/cuts/{k}.png"); im.thumbnail((w, w), Image.LANCZOS)
     im.save(f"assets/{k}.webp", quality=88, method=6, lossless=False); sizes[k] = list(im.size)
 # their Instagram avatar (logo), round

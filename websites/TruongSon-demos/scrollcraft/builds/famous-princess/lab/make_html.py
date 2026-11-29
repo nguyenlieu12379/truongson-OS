@@ -3,7 +3,7 @@
 import json
 from urllib.parse import quote
 
-V = 6
+V = 9
 MSG = "Hi Princess! I'd like pounded yam and egusi for pickup, please."
 WA = "https://wa.me/18324195670?text=" + quote(MSG)
 CALL = "tel:+12818155443"
@@ -38,6 +38,24 @@ TABLE = [("abula", "Abula", "amala, ewedu, gbegiri", "$26.99"),
 dish_html = "\n".join(
     f'    <div class="dish" data-i="{i}"><div class="disc"><img src="assets/{k}.webp" alt="{n}, {d}" decoding="async"></div>'
     f'<p class="tag"><b>{n}</b><span>{p}</span></p></div>' for i, (k, n, d, p) in enumerate(TABLE) if i > 0)
+
+PINS = {
+    "h": [("yam", 0.194, 0.47, "Pounded yam", "iyan, pounded fresh", -0.3, -0.42, 1),
+          ("egusi", 0.5, 0.39, "Egusi", "melon seed soup", 0.02, -0.5, 1),
+          ("meat", 0.79, 0.26, "Assorted meat", "in the soup", 0.33, -0.2, 0)],
+    "j": [("rice", 0.6, 0.3, "Jollof rice", "$26.99", 0.22, -0.36, 1),
+          ("stew", 0.24, 0.42, "Fish, fried then stewed", "", -0.08, 0.62, 0)],
+    "f": [("tilapia", 0.34, 0.5, "Peppered tilapia", "whole fish", -0.16, 0.58, 0),
+          ("dodo", 0.78, 0.2, "Dodo", "$3.99 a plate", 0.08, -0.36, 1),
+          ("sauce", 0.88, 0.78, "Pepper sauce", "on the side", 0.1, 0.4, 0)],
+}
+pin_html = lambda g: "\n".join(
+    f'    <p class="pin" data-g="{g}" data-fx="{fx}" data-fy="{fy}" data-dx="{dx}" data-dy="{dy}" data-m="{m}"><i class="dot"></i><i class="ln"></i>'
+    f'<span class="pill"><b>{n}</b>{f"<span>{d}</span>" if d else ""}</span></p>' for k, fx, fy, n, d, dx, dy, m in PINS[g])
+
+RICE = [("Jollof rice", "$26.99"), ("White rice and stew", "$26.99"), ("Ofada rice", "$33.99"),
+        ("Goat meat pepper soup", "$27.99"), ("Dodo, a plate", "$3.99"), ("Puff puff, each", "$1.00")]
+rice_rows = "\n".join(f'        <li><b>{n}</b><span class="p">{p}</span></li>' for n, p in RICE)
 
 DAYS = [("Wed", "Wednesday", "Egusi ijebu and eba", "$35.99"),
         ("Thu", "Thursday", "Catfish pepper soup", "$34.99"),
@@ -93,6 +111,11 @@ html = f'''<!doctype html>
 
     <i class="plate-sh" id="plateSh"></i>
     <img class="plate" id="plate" src="assets/plate.webp" width="{S['plate'][0]}" height="{S['plate'][1]}" alt="Pounded yam beside a bowl of egusi with assorted meat, on a grey plate">
+    <div class="plate-copy" id="plateCopy">
+      <h2>Pounded yam and <em>egusi.</em></h2>
+      <p>The plate people drive across Houston for. Pounded fresh, served with the soup and assorted meat. <b class="pr">$36.99</b></p>
+    </div>
+{pin_html("h")}
     <img class="drift" id="drift" src="assets/yam.webp" width="{S['yam'][0]}" height="{S['yam'][1]}" alt="" aria-hidden="true">
 
     <figure class="circ" id="cA"><img src="assets/egusi.webp" alt="Egusi with assorted meat in a black clay pot"><img src="assets/efo.webp" alt="Efo riro with assorted meat"><img src="assets/abula.webp" alt="Abula: amala under ewedu, gbegiri and stew"></figure>
@@ -100,7 +123,7 @@ html = f'''<!doctype html>
     <p class="plus" id="plus" aria-hidden="true">+</p>
 
     <section class="list" id="swal" aria-label="Swallow">
-      <h2>Pick a swallow.</h2>
+      <h2>Pick a <em>swallow.</em></h2>
       <p class="note">Every swallow comes with egusi, vegetable or seafood okro.</p>
       <ol>
 {rows(SWALLOW)}
@@ -108,7 +131,7 @@ html = f'''<!doctype html>
     </section>
 
     <section class="list" id="soups" aria-label="Soups and stews">
-      <h2>Then the soup.</h2>
+      <h2>Then the <em>soup.</em></h2>
       <p class="note">$15.99 on its own, $22.99 with a swallow.</p>
       <ol>
 {rows(SOUPS)}
@@ -124,21 +147,33 @@ html = f'''<!doctype html>
     <i class="hub-sh" id="hubSh"></i>
 
     <div class="peak-copy" id="peakCopy">
-      <h2>Swallow in the middle. Everything else around it.</h2>
+      <h2>Swallow in the <em>middle.</em> Everything else around it.</h2>
       <p>Soups in black clay pots, rice and stew, moi moi in leaves. Order a few and share.</p>
       <blockquote class="quote"><p>&ldquo;This is legit the best Amala joint in the entire United States.&rdquo;</p><cite>Josh Eniola, Google review</cite></blockquote>
     </div>
 
-    <figure class="tall" id="tall"><img src="assets/{TABLE[4][0]}.webp" alt=""><img src="assets/friday.webp" alt="Fish with dodo and pepper sauce, from their kitchen"></figure>
+    <i class="cut-sh" id="jollofSh"></i>
+    <img class="cut" id="jollof" src="assets/jollof.webp" width="{S['jollof'][0]}" height="{S['jollof'][1]}" alt="Jollof rice with fried fish in stew, on a white plate">
+    <i class="cut-sh" id="fishSh"></i>
+    <img class="cut" id="fish" src="assets/fish.webp" width="{S['fish'][0]}" height="{S['fish'][1]}" alt="Whole peppered tilapia with dodo and two cups of pepper sauce">
+{pin_html("j")}
+{pin_html("f")}
+    <section class="rice" id="rice" aria-label="Rice and fish">
+      <h2>Rice and <em>fish.</em></h2>
+      <p class="note">From the same kitchen, every day they're open.</p>
+      <ol>
+{rice_rows}
+      </ol>
+    </section>
 
     <section class="days" id="days" aria-label="Daily specials">
-      <h2>Each day adds a special.</h2>
+      <h2>Each day adds a <em>special.</em></h2>
       <ol>
 {day_html}
       </ol>
       <p class="every"><b>Wednesday to Saturday:</b> moi moi elewe $5.99, pouch moi moi $3.99.</p>
       <div class="cater">
-        <h3>We cater.</h3>
+        <h3>We <em>cater.</em></h3>
         <p>Weddings, birthdays, office parties, dinner parties and concerts. Trays of jollof, swallow and soups. Message us with the date and head count.</p>
       </div>
     </section>

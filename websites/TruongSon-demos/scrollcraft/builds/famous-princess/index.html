@@ -139,8 +139,8 @@
 })(document.documentElement);
 </script>
 
-<link rel="stylesheet" href="liquid-glass.css?v=6">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="liquid-glass.css?v=9">
+<link rel="stylesheet" href="site.css?v=9">
 </head>
 <body>
 <header class="bar" id="bar">
@@ -173,6 +173,13 @@
 
     <i class="plate-sh" id="plateSh"></i>
     <img class="plate" id="plate" src="assets/plate.webp" width="774" height="598" alt="Pounded yam beside a bowl of egusi with assorted meat, on a grey plate">
+    <div class="plate-copy" id="plateCopy">
+      <h2>Pounded yam and <em>egusi.</em></h2>
+      <p>The plate people drive across Houston for. Pounded fresh, served with the soup and assorted meat. <b class="pr">$36.99</b></p>
+    </div>
+    <p class="pin" data-g="h" data-fx="0.194" data-fy="0.47" data-dx="-0.3" data-dy="-0.42" data-m="1"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Pounded yam</b><span>iyan, pounded fresh</span></span></p>
+    <p class="pin" data-g="h" data-fx="0.5" data-fy="0.39" data-dx="0.02" data-dy="-0.5" data-m="1"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Egusi</b><span>melon seed soup</span></span></p>
+    <p class="pin" data-g="h" data-fx="0.79" data-fy="0.26" data-dx="0.33" data-dy="-0.2" data-m="0"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Assorted meat</b><span>in the soup</span></span></p>
     <img class="drift" id="drift" src="assets/yam.webp" width="620" height="476" alt="" aria-hidden="true">
 
     <figure class="circ" id="cA"><img src="assets/egusi.webp" alt="Egusi with assorted meat in a black clay pot"><img src="assets/efo.webp" alt="Efo riro with assorted meat"><img src="assets/abula.webp" alt="Abula: amala under ewedu, gbegiri and stew"></figure>
@@ -180,7 +187,7 @@
     <p class="plus" id="plus" aria-hidden="true">+</p>
 
     <section class="list" id="swal" aria-label="Swallow">
-      <h2>Pick a swallow.</h2>
+      <h2>Pick a <em>swallow.</em></h2>
       <p class="note">Every swallow comes with egusi, vegetable or seafood okro.</p>
       <ol>
         <li><span class="n"><b>Pounded yam</b><small>iyan olodo, with your soup</small></span><span class="p">$36.99</span></li>
@@ -191,7 +198,7 @@
     </section>
 
     <section class="list" id="soups" aria-label="Soups and stews">
-      <h2>Then the soup.</h2>
+      <h2>Then the <em>soup.</em></h2>
       <p class="note">$15.99 on its own, $22.99 with a swallow.</p>
       <ol>
         <li><span class="n"><b>Egusi</b><small>melon seed soup</small></span><span class="p">$15.99</span></li>
@@ -216,15 +223,35 @@
     <i class="hub-sh" id="hubSh"></i>
 
     <div class="peak-copy" id="peakCopy">
-      <h2>Swallow in the middle. Everything else around it.</h2>
+      <h2>Swallow in the <em>middle.</em> Everything else around it.</h2>
       <p>Soups in black clay pots, rice and stew, moi moi in leaves. Order a few and share.</p>
       <blockquote class="quote"><p>&ldquo;This is legit the best Amala joint in the entire United States.&rdquo;</p><cite>Josh Eniola, Google review</cite></blockquote>
     </div>
 
-    <figure class="tall" id="tall"><img src="assets/ofada.webp" alt=""><img src="assets/friday.webp" alt="Fish with dodo and pepper sauce, from their kitchen"></figure>
+    <i class="cut-sh" id="jollofSh"></i>
+    <img class="cut" id="jollof" src="assets/jollof.webp" width="1000" height="607" alt="Jollof rice with fried fish in stew, on a white plate">
+    <i class="cut-sh" id="fishSh"></i>
+    <img class="cut" id="fish" src="assets/fish.webp" width="1100" height="613" alt="Whole peppered tilapia with dodo and two cups of pepper sauce">
+    <p class="pin" data-g="j" data-fx="0.6" data-fy="0.3" data-dx="0.22" data-dy="-0.36" data-m="1"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Jollof rice</b><span>$26.99</span></span></p>
+    <p class="pin" data-g="j" data-fx="0.24" data-fy="0.42" data-dx="-0.08" data-dy="0.62" data-m="0"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Fish, fried then stewed</b></span></p>
+    <p class="pin" data-g="f" data-fx="0.34" data-fy="0.5" data-dx="-0.16" data-dy="0.58" data-m="0"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Peppered tilapia</b><span>whole fish</span></span></p>
+    <p class="pin" data-g="f" data-fx="0.78" data-fy="0.2" data-dx="0.08" data-dy="-0.36" data-m="1"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Dodo</b><span>$3.99 a plate</span></span></p>
+    <p class="pin" data-g="f" data-fx="0.88" data-fy="0.78" data-dx="0.1" data-dy="0.4" data-m="0"><i class="dot"></i><i class="ln"></i><span class="pill"><b>Pepper sauce</b><span>on the side</span></span></p>
+    <section class="rice" id="rice" aria-label="Rice and fish">
+      <h2>Rice and <em>fish.</em></h2>
+      <p class="note">From the same kitchen, every day they're open.</p>
+      <ol>
+        <li><b>Jollof rice</b><span class="p">$26.99</span></li>
+        <li><b>White rice and stew</b><span class="p">$26.99</span></li>
+        <li><b>Ofada rice</b><span class="p">$33.99</span></li>
+        <li><b>Goat meat pepper soup</b><span class="p">$27.99</span></li>
+        <li><b>Dodo, a plate</b><span class="p">$3.99</span></li>
+        <li><b>Puff puff, each</b><span class="p">$1.00</span></li>
+      </ol>
+    </section>
 
     <section class="days" id="days" aria-label="Daily specials">
-      <h2>Each day adds a special.</h2>
+      <h2>Each day adds a <em>special.</em></h2>
       <ol>
         <li data-d="Wed"><b>Wed<span class="sr">Wednesday</span></b><span class="n">Egusi ijebu and eba</span><span class="p">$35.99</span></li>
         <li data-d="Thu"><b>Thu<span class="sr">Thursday</span></b><span class="n">Catfish pepper soup</span><span class="p">$34.99</span></li>
@@ -233,7 +260,7 @@
       </ol>
       <p class="every"><b>Wednesday to Saturday:</b> moi moi elewe $5.99, pouch moi moi $3.99.</p>
       <div class="cater">
-        <h3>We cater.</h3>
+        <h3>We <em>cater.</em></h3>
         <p>Weddings, birthdays, office parties, dinner parties and concerts. Trays of jollof, swallow and soups. Message us with the date and head count.</p>
       </div>
     </section>
@@ -253,8 +280,8 @@
   </div>
   <div class="spacer" aria-hidden="true"></div>
 </main>
-<script>window.SIZES = {"egusi": [900, 900], "efo": [900, 900], "yamc": [900, 900], "abula": [900, 900], "rice": [900, 900], "ofada": [900, 900], "moimoi": [800, 800], "friday": [1000, 1333], "plate": [774, 598], "yam": [620, 476], "avatar": [160, 160]};</script>
-<script src="liquid-glass.js?v=6" defer></script>
-<script src="site.js?v=6" defer></script>
+<script>window.SIZES = {"egusi": [900, 900], "efo": [900, 900], "yamc": [900, 900], "abula": [900, 900], "rice": [900, 900], "ofada": [900, 900], "moimoi": [800, 800], "friday": [1000, 1333], "plate": [774, 598], "yam": [620, 476], "jollof": [1000, 607], "fish": [1100, 613], "avatar": [160, 160]};</script>
+<script src="liquid-glass.js?v=9" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>
