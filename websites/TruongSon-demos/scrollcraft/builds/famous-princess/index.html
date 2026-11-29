@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F5F1">
+<title>Famous Princess African Kitchen · Nigerian food in Houston</title>
+<meta name="description" content="Nigerian kitchen at 17036 W Little York Rd, Houston. Pounded yam, amala and egusi, efo riro, ofada rice, moi moi, pepper soup and catering. Tuesday to Saturday from 2pm. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/plate.webp">
+<!-- liquid-glass: paste into <head>, before any stylesheet that reads
+     data-theme. Inline on purpose: the toggle must not depend on a cached
+     external script. Edit the three values in CONFIG.
+
+     Needs in the page:
+       - CSS tokens for both themes (see liquid-glass.css, "Theme tokens")
+       - a button with class "lg-theme-btn" (markup in 03-liquid-glass.md)
+       - liquid-glass.css loaded
+
+     What it does:
+       - applies the saved theme before first paint (no flash)
+       - toggle click: the new theme grows as a circle out of the button, its
+         edge a glass lens that bends the page behind it (View Transitions +
+         SVG displacement, Chromium/Safari 18+); otherwise a colour fade;
+         reduced motion switches instantly -->
+<script>
+(function (d) {
+  var CONFIG = {
+    key: "famous-princess-theme",            // localStorage key, unique per site
+    colors: { light: "#F6F5F1", dark: "#100E0C" },   // <meta name=theme-color> per theme
+    duration: 1400                // ms for the glass sweep. 1400 reads as deliberate; 4000-7000 as a show
+  };
+  d.classList.add("js");
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var t = null; try { t = localStorage.getItem(CONFIG.key); } catch (e) {}
+  if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+  function now() { var x = d.getAttribute("data-theme"); return x ? x : (mq.matches ? "dark" : "light"); }
+  function render() {
+    var dark = now() === "dark";
+    d.setAttribute("data-theme-now", dark ? "dark" : "light");
+    document.querySelectorAll(".lg-theme-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); });
+    if (d.hasAttribute("data-theme")) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", CONFIG.colors[dark ? "dark" : "light"]); });
+  }
+  function apply(next) {
+    d.setAttribute("data-theme", next);
+    try { localStorage.setItem(CONFIG.key, next); } catch (e) {}
+    render();
+  }
+  render();
+  document.addEventListener("DOMContentLoaded", render);
+  if (mq.addEventListener) mq.addEventListener("change", render); else if (mq.addListener) mq.addListener(render);
+
+  // ---- the glass sweep --------------------------------------------------
+  var SVGNS = "http://www.w3.org/2000/svg", filters = null;
+  function ensureFilters() {
+    if (filters) return filters;
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+    svg.innerHTML =
+      '<filter id="lg-sweep-new" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage id="lg-sweep-map-new" x="0" y="0" width="1" height="1" preserveAspectRatio="none" color-interpolation-filters="sRGB" result="map"/>' +
+      '<feDisplacementMap id="lg-sweep-dm-new" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" color-interpolation-filters="sRGB" result="bent"/>' +
+      '<feColorMatrix in="map" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0.85 0 0" result="rim"/>' +
+      '<feMerge><feMergeNode in="bent"/><feMergeNode in="rim"/></feMerge></filter>' +
+      '<filter id="lg-sweep-old" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage id="lg-sweep-map-old" x="0" y="0" width="1" height="1" preserveAspectRatio="none" color-interpolation-filters="sRGB" result="map"/>' +
+      '<feDisplacementMap id="lg-sweep-dm-old" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" color-interpolation-filters="sRGB"/></filter>';
+    document.body.appendChild(svg);
+    return (filters = {
+      maps: [document.getElementById("lg-sweep-map-new"), document.getElementById("lg-sweep-map-old")],
+      dms: [document.getElementById("lg-sweep-dm-new"), document.getElementById("lg-sweep-dm-old")]
+    });
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glassSwitch(next, cx, cy) {
+    var f = ensureFilters(), W = innerWidth, H = innerHeight, DUR = CONFIG.duration;
+    var band = Math.max(54, Math.min(130, Math.min(W, H) * 0.11)), push = band * 0.42, S = push * 2.2;
+    var end = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + band;
+    var k = W > 900 ? 5 : 4, mw = Math.ceil(W / k), mh = Math.ceil(H / k);
+    var cv = document.createElement("canvas"); cv.width = mw; cv.height = mh;
+    var g = cv.getContext("2d"), img = g.createImageData(mw, mh), px = img.data;
+    f.maps.forEach(function (m) { m.setAttribute("width", W); m.setAttribute("height", H); });
+    f.dms.forEach(function (m) { m.setAttribute("scale", S.toFixed(1)); });
+    function paint(rad) {
+      for (var y = 0; y < mh; y++) {
+        var dy = y * k + k / 2 - cy;
+        for (var x = 0; x < mw; x++) {
+          var dx = x * k + k / 2 - cx, i = (y * mw + x) * 4;
+          var dd = Math.sqrt(dx * dx + dy * dy) || 1, u = (dd - rad) / band, R = 128, G = 128, B = 0;
+          if (u > -1 && u < 1) {
+            var bump = 1 - u * u; bump *= bump;
+            var m = push * bump;
+            R = 128 - (dx / dd) * m / S * 255; G = 128 - (dy / dd) * m / S * 255;
+            var hh = (u + 0.06) / 0.07;
+            B = Math.min(255, 150 * Math.exp(-hh * hh) + 40 * bump);   // bright rim
+          }
+          px[i] = R; px[i + 1] = G; px[i + 2] = B; px[i + 3] = 255;
+        }
+      }
+      g.putImageData(img, 0, 0);
+      var url = cv.toDataURL();
+      f.maps.forEach(function (m) { m.setAttribute("href", url); });
+    }
+    d.style.setProperty("--lg-x", cx + "px"); d.style.setProperty("--lg-y", cy + "px"); d.style.setProperty("--lg-r", "0px");
+    paint(-band);
+    d.classList.add("lg-sweeping");
+    var vt = document.startViewTransition(function () { apply(next); });
+    vt.ready.then(function () {
+      // no-op animation keeps the transition alive; frames are driven below
+      d.animate({ opacity: [1, 1] }, { duration: DUR, pseudoElement: "::view-transition-new(root)" });
+      var t0 = performance.now();
+      (function frame(t) {
+        var p = Math.min(1, (t - t0) / DUR), rad = ease(p) * end;
+        d.style.setProperty("--lg-r", rad + "px"); paint(rad);
+        if (p < 1) requestAnimationFrame(frame);
+      })(t0);
+    }).catch(function () {});
+    function done() { d.classList.remove("lg-sweeping"); ["--lg-x", "--lg-y", "--lg-r"].forEach(function (v) { d.style.removeProperty(v); }); }
+    vt.finished.then(done, done);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".lg-theme-btn");
+    if (!btn) return;
+    var next = now() === "dark" ? "light" : "dark";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(next); return; }
+    if (document.startViewTransition) {
+      var r = btn.getBoundingClientRect();
+      glassSwitch(next, r.left + r.width / 2, r.top + r.height / 2);
+      return;
+    }
+    d.classList.add("lg-fading"); apply(next);
+    setTimeout(function () { d.classList.remove("lg-fading"); }, 760);
+  });
+})(document.documentElement);
+</script>
+
+<link rel="stylesheet" href="liquid-glass.css?v=6">
+<link rel="stylesheet" href="site.css?v=6">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Famous Princess African Kitchen"><img class="av" src="assets/avatar.webp" alt="" width="160" height="160"><b>Princess</b><i>African Kitchen</i></a>
+  <div class="bar-end">
+    <a class="cta" id="cta" href="https://wa.me/18324195670?text=Hi%20Princess%21%20I%27d%20like%20pounded%20yam%20and%20egusi%20for%20pickup%2C%20please." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="d d1" cx="8.4" cy="12" r="1.15"/><circle class="d d2" cx="12" cy="12" r="1.15"/><circle class="d d3" cx="15.6" cy="12" r="1.15"/></svg><span class="lbl">Order<span class="opt"> on WhatsApp</span></span></a>
+    <button class="lg-theme-btn" type="button" aria-pressed="false" aria-label="Dark mode">
+      <svg class="lg-i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="lg-i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="stage" id="stage">
+    <h1 class="sr">Famous Princess African Kitchen, Nigerian food in Houston, TX</h1>
+    <p class="w-top" id="wTop" aria-hidden="true">Famous</p>
+    <p class="word" id="word" aria-hidden="true"><span class="ch">P</span><span class="ch">R</span><span class="ch">I</span><span class="ch">N</span><span class="ch">C</span><span class="ch">E</span><span class="ch">S</span><span class="ch">S</span><i class="bl"></i></p>
+    <p class="w-bot" id="wBot" aria-hidden="true">African Kitchen</p>
+
+    <div class="hero-l" id="heroL">
+      <p class="lead">Nigerian home cooking in West Houston.</p>
+      <p class="sub">Swallow and soup, rice and stew, pepper soup and moi moi. Tuesday to Saturday from 2pm.</p>
+    </div>
+    <dl class="hero-r" id="heroR">
+      <div><dt>Today</dt><dd class="open-now">Tue to Sat from 2pm</dd></div>
+      <div><dt>Google</dt><dd>4.0 from 666 reviews</dd></div>
+      <div><dt>Call</dt><dd><a href="tel:+12818155443">(281) 815-5443</a></dd></div>
+    </dl>
+
+    <i class="plate-sh" id="plateSh"></i>
+    <img class="plate" id="plate" src="assets/plate.webp" width="774" height="598" alt="Pounded yam beside a bowl of egusi with assorted meat, on a grey plate">
+    <img class="drift" id="drift" src="assets/yam.webp" width="620" height="476" alt="" aria-hidden="true">
+
+    <figure class="circ" id="cA"><img src="assets/egusi.webp" alt="Egusi with assorted meat in a black clay pot"><img src="assets/efo.webp" alt="Efo riro with assorted meat"><img src="assets/abula.webp" alt="Abula: amala under ewedu, gbegiri and stew"></figure>
+    <figure class="circ" id="cB"><img src="assets/yamc.webp" alt="Pounded yam on a leaf"></figure>
+    <p class="plus" id="plus" aria-hidden="true">+</p>
+
+    <section class="list" id="swal" aria-label="Swallow">
+      <h2>Pick a swallow.</h2>
+      <p class="note">Every swallow comes with egusi, vegetable or seafood okro.</p>
+      <ol>
+        <li><span class="n"><b>Pounded yam</b><small>iyan olodo, with your soup</small></span><span class="p">$36.99</span></li>
+        <li><span class="n"><b>Amala</b><small>abula combo</small></span><span class="p">$26.99</span></li>
+        <li><span class="n"><b>Semo</b><small>with your soup</small></span><span class="p">$26.99</span></li>
+        <li><span class="n"><b>Poundo</b><small>yam flour, with your soup</small></span><span class="p">$26.99</span></li>
+      </ol>
+    </section>
+
+    <section class="list" id="soups" aria-label="Soups and stews">
+      <h2>Then the soup.</h2>
+      <p class="note">$15.99 on its own, $22.99 with a swallow.</p>
+      <ol>
+        <li><span class="n"><b>Egusi</b><small>melon seed soup</small></span><span class="p">$15.99</span></li>
+        <li><span class="n"><b>Efo riro</b><small>vegetable soup</small></span><span class="p">$15.99</span></li>
+        <li><span class="n"><b>Ogbono</b><small>draw soup</small></span><span class="p">$15.99</span></li>
+        <li><span class="n"><b>Seafood okra</b><small>okro with seafood</small></span><span class="p">$15.99</span></li>
+        <li><span class="n"><b>Ewedu</b><small>jute leaf soup</small></span><span class="p">$15.99</span></li>
+        <li><span class="n"><b>Gbegiri</b><small>bean soup</small></span><span class="p">$15.99</span></li>
+      </ol>
+      <p class="stews"><b>Stews, $15.99:</b> ayamashe, red ofada stew, goat meat, assorted buka, croaker fish. <b>Dodo</b> $3.99 a plate, <b>puff puff</b> $1.</p>
+    </section>
+
+    <p class="tag tag0" id="tag0"><b>Abula</b><span>$26.99</span></p>
+    <div class="table" id="table">
+    <div class="dish" data-i="1"><div class="disc"><img src="assets/egusi.webp" alt="Egusi and assorted, with a swallow" decoding="async"></div><p class="tag"><b>Egusi and assorted</b><span>$22.99</span></p></div>
+    <div class="dish" data-i="2"><div class="disc"><img src="assets/rice.webp" alt="White rice and stew, dodo and egg" decoding="async"></div><p class="tag"><b>White rice and stew</b><span>$26.99</span></p></div>
+    <div class="dish" data-i="3"><div class="disc"><img src="assets/moimoi.webp" alt="Moi moi elewe, steamed in leaves" decoding="async"></div><p class="tag"><b>Moi moi elewe</b><span>$5.99</span></p></div>
+    <div class="dish" data-i="4"><div class="disc"><img src="assets/ofada.webp" alt="Ofada rice, with ofada stew" decoding="async"></div><p class="tag"><b>Ofada rice</b><span>$33.99</span></p></div>
+    <div class="dish" data-i="5"><div class="disc"><img src="assets/efo.webp" alt="Efo riro, with a swallow" decoding="async"></div><p class="tag"><b>Efo riro</b><span>$22.99</span></p></div>
+    </div>
+    <img class="hub" id="hub" src="assets/yam.webp" width="620" height="476" alt="Pounded yam, the swallow, in the middle of the table">
+    <i class="hub-sh" id="hubSh"></i>
+
+    <div class="peak-copy" id="peakCopy">
+      <h2>Swallow in the middle. Everything else around it.</h2>
+      <p>Soups in black clay pots, rice and stew, moi moi in leaves. Order a few and share.</p>
+      <blockquote class="quote"><p>&ldquo;This is legit the best Amala joint in the entire United States.&rdquo;</p><cite>Josh Eniola, Google review</cite></blockquote>
+    </div>
+
+    <figure class="tall" id="tall"><img src="assets/ofada.webp" alt=""><img src="assets/friday.webp" alt="Fish with dodo and pepper sauce, from their kitchen"></figure>
+
+    <section class="days" id="days" aria-label="Daily specials">
+      <h2>Each day adds a special.</h2>
+      <ol>
+        <li data-d="Wed"><b>Wed<span class="sr">Wednesday</span></b><span class="n">Egusi ijebu and eba</span><span class="p">$35.99</span></li>
+        <li data-d="Thu"><b>Thu<span class="sr">Thursday</span></b><span class="n">Catfish pepper soup</span><span class="p">$34.99</span></li>
+        <li data-d="Fri"><b>Fri<span class="sr">Friday</span></b><span class="n">Lalale Friday: catfish, tilapia and croaker</span><span class="p">$75.99</span></li>
+        <li data-d="Sat"><b>Sat<span class="sr">Saturday</span></b><span class="n">Yam porridge (asaro), fried rice</span><span class="p">$33.99</span></li>
+      </ol>
+      <p class="every"><b>Wednesday to Saturday:</b> moi moi elewe $5.99, pouch moi moi $3.99.</p>
+      <div class="cater">
+        <h3>We cater.</h3>
+        <p>Weddings, birthdays, office parties, dinner parties and concerts. Trays of jollof, swallow and soups. Message us with the date and head count.</p>
+      </div>
+    </section>
+
+    <section class="thread" id="thread" aria-label="Order and visit">
+      <header class="th-head"><img src="assets/avatar.webp" alt="" width="160" height="160"><div><b>Famous Princess Kitchen</b><span class="open-now">Tue to Sat from 2pm</span></div></header>
+      <div class="msgs">
+        <p class="msg in"><span>We're at <b>17036 W Little York Rd</b>, Houston, TX 77084. <a href="https://www.google.com/maps/search/?api=1&query=Famous%20Princess%20Kitchen%2C%2017036%20W%20Little%20York%20Rd%2C%20Houston%2C%20TX%2077084" target="_blank" rel="noopener">Directions</a></span></p>
+        <p class="msg in"><span>Tuesday to Friday 2pm to 9pm. Saturday 2pm to 10pm. Closed Sunday and Monday.</span></p>
+        <p class="msg in"><span>Kindly send us a WhatsApp message to confirm your order. Or call <a href="tel:+12818155443">(281) 815-5443</a>.</span></p>
+        <blockquote class="msg in rv"><span>&ldquo;From the seafood okra to the Efo riro and the iyan olodo, I will definitely be coming back here.&rdquo;<cite>Adeola Nwagwu, Google review</cite></span></blockquote>
+        <p class="msg out"><span>Hi Princess! I'd like pounded yam and egusi for pickup, please.</span></p>
+      </div>
+      <div class="cta-slot" id="ctaSlot"></div>
+      <p class="demo">Demo site. Photos from Famous Princess Kitchen&rsquo;s own Google listing.</p>
+    </section>
+  </div>
+  <div class="spacer" aria-hidden="true"></div>
+</main>
+<script>window.SIZES = {"egusi": [900, 900], "efo": [900, 900], "yamc": [900, 900], "abula": [900, 900], "rice": [900, 900], "ofada": [900, 900], "moimoi": [800, 800], "friday": [1000, 1333], "plate": [774, 598], "yam": [620, 476], "avatar": [160, 160]};</script>
+<script src="liquid-glass.js?v=6" defer></script>
+<script src="site.js?v=6" defer></script>
+</body>
+</html>
