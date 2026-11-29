@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F6F3">
+<title>Casa Honduras · Honduran restaurant on Bissonnet, Houston</title>
+<meta name="description" content="Honduran restaurant at 9621 Bissonnet St, Houston. Breakfast from 7am, baleadas, platos típicos, sopas, pescado frito. Open every day. Order on WhatsApp (832) 879-0260.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/fish.webp">
+<!-- liquid-glass: paste into <head>, before any stylesheet that reads
+     data-theme. Inline on purpose: the toggle must not depend on a cached
+     external script. Edit the three values in CONFIG.
+
+     Needs in the page:
+       - CSS tokens for both themes (see liquid-glass.css, "Theme tokens")
+       - a button with class "lg-theme-btn" (markup in 03-liquid-glass.md)
+       - liquid-glass.css loaded
+
+     What it does:
+       - applies the saved theme before first paint (no flash)
+       - toggle click: the new theme grows as a circle out of the button, its
+         edge a glass lens that bends the page behind it (View Transitions +
+         SVG displacement, Chromium/Safari 18+); otherwise a colour fade;
+         reduced motion switches instantly -->
+<script>
+(function (d) {
+  var CONFIG = {
+    key: "casa-honduras-theme",            // localStorage key, unique per site
+    colors: { light: "#F6F6F3", dark: "#0C0F14" },   // <meta name=theme-color> per theme
+    duration: 1400                // ms for the glass sweep. 1400 reads as deliberate; 4000-7000 as a show
+  };
+  d.classList.add("js");
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var t = null; try { t = localStorage.getItem(CONFIG.key); } catch (e) {}
+  if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+  function now() { var x = d.getAttribute("data-theme"); return x ? x : (mq.matches ? "dark" : "light"); }
+  function render() {
+    var dark = now() === "dark";
+    d.setAttribute("data-theme-now", dark ? "dark" : "light");
+    document.querySelectorAll(".lg-theme-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); });
+    if (d.hasAttribute("data-theme")) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", CONFIG.colors[dark ? "dark" : "light"]); });
+  }
+  function apply(next) {
+    d.setAttribute("data-theme", next);
+    try { localStorage.setItem(CONFIG.key, next); } catch (e) {}
+    render();
+  }
+  render();
+  document.addEventListener("DOMContentLoaded", render);
+  if (mq.addEventListener) mq.addEventListener("change", render); else if (mq.addListener) mq.addListener(render);
+
+  // ---- the glass sweep --------------------------------------------------
+  var SVGNS = "http://www.w3.org/2000/svg", filters = null;
+  function ensureFilters() {
+    if (filters) return filters;
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+    svg.innerHTML =
+      '<filter id="lg-sweep-new" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage id="lg-sweep-map-new" x="0" y="0" width="1" height="1" preserveAspectRatio="none" color-interpolation-filters="sRGB" result="map"/>' +
+      '<feDisplacementMap id="lg-sweep-dm-new" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" color-interpolation-filters="sRGB" result="bent"/>' +
+      '<feColorMatrix in="map" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0.85 0 0" result="rim"/>' +
+      '<feMerge><feMergeNode in="bent"/><feMergeNode in="rim"/></feMerge></filter>' +
+      '<filter id="lg-sweep-old" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage id="lg-sweep-map-old" x="0" y="0" width="1" height="1" preserveAspectRatio="none" color-interpolation-filters="sRGB" result="map"/>' +
+      '<feDisplacementMap id="lg-sweep-dm-old" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" color-interpolation-filters="sRGB"/></filter>';
+    document.body.appendChild(svg);
+    return (filters = {
+      maps: [document.getElementById("lg-sweep-map-new"), document.getElementById("lg-sweep-map-old")],
+      dms: [document.getElementById("lg-sweep-dm-new"), document.getElementById("lg-sweep-dm-old")]
+    });
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glassSwitch(next, cx, cy) {
+    var f = ensureFilters(), W = innerWidth, H = innerHeight, DUR = CONFIG.duration;
+    var band = Math.max(54, Math.min(130, Math.min(W, H) * 0.11)), push = band * 0.42, S = push * 2.2;
+    var end = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + band;
+    var k = W > 900 ? 5 : 4, mw = Math.ceil(W / k), mh = Math.ceil(H / k);
+    var cv = document.createElement("canvas"); cv.width = mw; cv.height = mh;
+    var g = cv.getContext("2d"), img = g.createImageData(mw, mh), px = img.data;
+    f.maps.forEach(function (m) { m.setAttribute("width", W); m.setAttribute("height", H); });
+    f.dms.forEach(function (m) { m.setAttribute("scale", S.toFixed(1)); });
+    function paint(rad) {
+      for (var y = 0; y < mh; y++) {
+        var dy = y * k + k / 2 - cy;
+        for (var x = 0; x < mw; x++) {
+          var dx = x * k + k / 2 - cx, i = (y * mw + x) * 4;
+          var dd = Math.sqrt(dx * dx + dy * dy) || 1, u = (dd - rad) / band, R = 128, G = 128, B = 0;
+          if (u > -1 && u < 1) {
+            var bump = 1 - u * u; bump *= bump;
+            var m = push * bump;
+            R = 128 - (dx / dd) * m / S * 255; G = 128 - (dy / dd) * m / S * 255;
+            var hh = (u + 0.06) / 0.07;
+            B = Math.min(255, 150 * Math.exp(-hh * hh) + 40 * bump);   // bright rim
+          }
+          px[i] = R; px[i + 1] = G; px[i + 2] = B; px[i + 3] = 255;
+        }
+      }
+      g.putImageData(img, 0, 0);
+      var url = cv.toDataURL();
+      f.maps.forEach(function (m) { m.setAttribute("href", url); });
+    }
+    d.style.setProperty("--lg-x", cx + "px"); d.style.setProperty("--lg-y", cy + "px"); d.style.setProperty("--lg-r", "0px");
+    paint(-band);
+    d.classList.add("lg-sweeping");
+    var vt = document.startViewTransition(function () { apply(next); });
+    vt.ready.then(function () {
+      // no-op animation keeps the transition alive; frames are driven below
+      d.animate({ opacity: [1, 1] }, { duration: DUR, pseudoElement: "::view-transition-new(root)" });
+      var t0 = performance.now();
+      (function frame(t) {
+        var p = Math.min(1, (t - t0) / DUR), rad = ease(p) * end;
+        d.style.setProperty("--lg-r", rad + "px"); paint(rad);
+        if (p < 1) requestAnimationFrame(frame);
+      })(t0);
+    }).catch(function () {});
+    function done() { d.classList.remove("lg-sweeping"); ["--lg-x", "--lg-y", "--lg-r"].forEach(function (v) { d.style.removeProperty(v); }); }
+    vt.finished.then(done, done);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".lg-theme-btn");
+    if (!btn) return;
+    var next = now() === "dark" ? "light" : "dark";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(next); return; }
+    if (document.startViewTransition) {
+      var r = btn.getBoundingClientRect();
+      glassSwitch(next, r.left + r.width / 2, r.top + r.height / 2);
+      return;
+    }
+    d.classList.add("lg-fading"); apply(next);
+    setTimeout(function () { d.classList.remove("lg-fading"); }, 760);
+  });
+})(document.documentElement);
+</script>
+
+<link rel="stylesheet" href="liquid-glass.css?v=5">
+<link rel="stylesheet" href="site.css?v=5">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Casa Honduras"><b>Casa Honduras</b><i>Houston</i></a>
+  <div class="bar-end">
+    <a class="cta" id="cta" href="https://wa.me/18328790260?text=Hola%21%20I%27d%20like%20to%20order%20from%20Casa%20Honduras." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle class="d d1" cx="8.4" cy="12" r="1.15"/><circle class="d d2" cx="12" cy="12" r="1.15"/><circle class="d d3" cx="15.6" cy="12" r="1.15"/></svg><span class="lbl">Order<span class="opt"> on WhatsApp</span></span></a>
+    <button class="lg-theme-btn" type="button" aria-pressed="false" aria-label="Dark mode">
+      <svg class="lg-i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="lg-i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="stage" id="stage">
+    <h1 class="sr">Casa Honduras, Honduran restaurant at 9621 Bissonnet St, Houston, TX</h1>
+    <p class="word2" id="word2" aria-hidden="true">Casa</p>
+    <p class="word" id="word" aria-hidden="true"><span class="ch">H</span><span class="ch">o</span><span class="ch">n</span><span class="ch">d</span><span class="ch">u</span><span class="ch">r</span><span class="ch">a</span><span class="ch">s</span><i class="bl"></i></p>
+
+    <div class="hero-l" id="heroL">
+      <p class="lead">Honduran kitchen on Bissonnet, <em>Houston.</em></p>
+      <p class="sub">Pescado frito, baleadas, platos típicos and soup every day. Breakfast from 7am, open late.</p>
+    </div>
+    <dl class="hero-r" id="heroR">
+      <div><dt>Today</dt><dd class="open-now">Open every day from 7am</dd></div>
+      <div><dt>Call</dt><dd><a href="tel:+18328790260">(832) 879-0260</a></dd></div>
+      <div><dt>Where</dt><dd>9621 Bissonnet St</dd></div>
+    </dl>
+
+    <section class="intro" id="intro" aria-labelledby="inH">
+      <h2 id="inH">Honduran food, the way it&rsquo;s made <em>at home.</em></h2>
+      <blockquote class="quote"><p>&ldquo;The Baleadas brought me home to Honduras, to the kitchen my grandma used to cook in.&rdquo;</p><cite>Katana Motors, Google review</cite></blockquote>
+    </section>
+
+    <h2 class="head" id="head1">The whole menu, <em>open.</em></h2>
+    <h2 class="head" id="head2">This week at <em>Casa Honduras.</em></h2>
+
+    <div class="menu-wrap" id="menuWrap">
+      <div class="menu" id="menu">
+    <div class="pnl" data-i="0">
+      <section class="face fr cover" aria-label="Menu cover">
+        <p class="c-top">Restaurant · Houston</p>
+        <p class="c-word"><span>Casa</span>Honduras</p>
+        <p class="c-bot">Comida hondureña.<br>Open every day from 7am.</p><i class="sh"></i>
+      </section>
+      <section class="face bk">
+        <figure><img src="assets/domingo.webp" alt="Sopa de gallina with corn, squash and carrot" decoding="async"></figure>
+        <div class="body"><p class="k">Sunday</p><h3>Domingo de sopas.</h3><p class="line">Sopa de pollo, mondongo and marinera, the Sunday pot.</p></div><i class="sh"></i>
+      </section>
+    </div>
+    <div class="pnl" data-i="1">
+      <section class="face fr" aria-labelledby="hbreakfast">
+        <figure><img src="assets/breakfast.webp" alt="Honduran breakfast: fried eggs, avocado, cream, casamiento, fried cheese and grilled pork" decoding="async"></figure>
+        <div class="body"><h3 id="hbreakfast">Desayunos, <em>from 7am</em></h3>
+        <ol>
+          <li><span class="n"><b>Desayuno hondureño</b><small>eggs, beans, cheese, cream, plantain</small></span><span class="p">$7.99</span></li>
+          <li><span class="n"><b>Desayuno con carne</b><small>with steak, pork chop, chicken or sausage</small></span><span class="p">$10.99</span></li>
+          <li><span class="n"><b>Huevos rancheros</b><small>eggs in ranchero sauce</small></span><span class="p">$8.99</span></li>
+          <li><span class="n"><b>Catfish breakfast</b><small>fried catfish and eggs</small></span><span class="p">$11.99</span></li>
+        </ol></div><i class="sh"></i>
+      </section>
+      <section class="face bk">
+        <figure><img src="assets/room.webp" alt="Their dining room: orange walls, dark wood tables, a match poster" style="object-position:50% 8%" decoding="async"></figure>
+        <div class="body"><p class="k">Every match</p><h3>Fútbol en vivo.</h3><p class="line">Honduras and the big leagues on the big screens. Beer buckets on match days.</p></div><i class="sh"></i>
+      </section>
+    </div>
+    <div class="pnl" data-i="2">
+      <section class="face fr" aria-labelledby="hbaleadas">
+        <figure><img src="assets/baleadas.webp" alt="Baleadas, folded flour tortillas off the griddle, wrapped in foil" decoding="async"></figure>
+        <div class="body"><h3 id="hbaleadas">Baleadas <em>y antojitos</em></h3>
+        <ol>
+          <li><span class="n"><b>Baleada sencilla</b><small>flour tortilla, beans, cheese, cream</small></span><span class="p">$1.99</span></li>
+          <li><span class="n"><b>Baleada especial</b><small>with egg and avocado</small></span><span class="p">$3.50</span></li>
+          <li><span class="n"><b>Baleada con todo</b><small>egg, avocado, cream and meat</small></span><span class="p">$4.99</span></li>
+          <li><span class="n"><b>Pastelitos (2)</b><small>beef and rice turnovers</small></span><span class="p">$5.99</span></li>
+        </ol></div><i class="sh"></i>
+      </section>
+      <section class="face bk">
+        <figure><img src="assets/tacos.webp" alt="A tray of Tacos Tuesday tacos with lime, onion and cilantro" decoding="async"></figure>
+        <div class="body"><p class="k">Tuesday</p><h3>Tacos, $1 each.</h3><p class="line">Tacos Tuesday, all day. Live music some nights.</p></div><i class="sh"></i>
+      </section>
+    </div>
+    <div class="pnl" data-i="3">
+      <section class="face fr" aria-labelledby="htipico">
+        <figure><img src="assets/tipico.webp" alt="Plato típico: grilled chorizo, carne asada, casamiento, salad and pickled onion" decoding="async"></figure>
+        <div class="body"><h3 id="htipico">Platos <em>típicos</em></h3>
+        <ol>
+          <li><span class="n"><b>Carne catracha</b><small>grilled beef, Honduran style</small></span><span class="p">$10.99</span></li>
+          <li><span class="n"><b>Pollo catracho</b><small>chicken, Honduran style</small></span><span class="p">$9.99</span></li>
+          <li><span class="n"><b>Chuleta de puerco</b><small>fried pork chop</small></span><span class="p">$11.99</span></li>
+          <li><span class="n"><b>Yuca con chicharrón</b><small>cassava with fried pork</small></span><span class="p">$9.99</span></li>
+        </ol></div><i class="sh"></i>
+      </section>
+      <section class="face bk">
+        <figure><img src="assets/pollo.webp" alt="Fried chicken beside scrambled eggs" decoding="async"></figure>
+        <div class="body"><p class="k">Monday to Friday</p><h3>2 pollos con tajadas, $18.</h3><p class="line">Fried chicken on green plantain chips, all day.</p></div><i class="sh"></i>
+      </section>
+    </div>
+    <div class="pnl" data-i="4">
+      <section class="face fr" aria-labelledby="hsopas">
+        <figure><img src="assets/sopas.webp" alt="Sopa marinera with crab legs and shrimp beside a bowl of beef soup and rice" decoding="async"></figure>
+        <div class="body"><h3 id="hsopas">Sopas <em>y mariscos</em></h3>
+        <ol>
+          <li><span class="n"><b>Sopa de mondongo</b><small>tripe and vegetables, $10.99 in coconut</small></span><span class="p">$9.99</span></li>
+          <li><span class="n"><b>Sopa de res</b><small>beef soup</small></span><span class="p">$11.99</span></li>
+          <li><span class="n"><b>Caracol con coco</b><small>conch soup in coconut</small></span><span class="p">$14.99</span></li>
+          <li><span class="n"><b>Almejas rancheras</b><small>clams in ranchero sauce</small></span><span class="p">$17.99</span></li>
+        </ol></div><i class="sh"></i>
+      </section>
+      <section class="face bk backcover" id="card" aria-labelledby="cardH">
+        <figure><img src="assets/front.webp" alt="Casa Honduras on Bissonnet Street: the red and blue sign over the door" decoding="async"></figure>
+        <div class="body">
+          <p class="open open-now">Open every day from 7am</p>
+          <h3 id="cardH">9621 Bissonnet St, <em>Houston.</em></h3>
+          <p class="story">Breakfast from 7am, baleadas, platos típicos and soup every day. Every match on the big screens.</p>
+          <dl>
+            <div><dt>Hours</dt><dd>Mon to Thu 7am to 11pm<br>Fri to Sun 7am to midnight</dd></div>
+            <div><dt>Call</dt><dd><a href="tel:+18328790260">(832) 879-0260</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Honduras+9621+Bissonnet+St+Houston+TX+77036" target="_blank" rel="noopener">Directions</a></dd></div>
+            <div><dt>Also in</dt><dd>New Orleans and Los Angeles</dd></div>
+          </dl>
+          <div class="cta-slot" id="ctaSlot" aria-hidden="true"></div>
+        </div><i class="sh"></i>
+      </section>
+    </div>
+      </div>
+    </div>
+
+    <span class="fish-sh" id="fishSh" aria-hidden="true"></span>
+    <img class="fish" id="fish" src="assets/fish.webp" alt="Their pescado frito: a whole fried fish with a tomato slice and pico de gallo" fetchpriority="high">
+  </div>
+  <div class="spacer" id="spacer" aria-hidden="true"></div>
+</main>
+<p class="demo">Demo site. Photos from Casa Honduras&rsquo; own Facebook and Google pages. Prices from their printed menu.</p>
+<script>window.SIZES = {"fish": [1569, 482], "breakfast": [1000, 1280], "baleadas": [1000, 414], "tipico": [1000, 871], "sopas": [810, 871], "domingo": [588, 1076], "room": [480, 1252], "tacos": [1000, 750], "pollo": [1000, 815], "front": [1000, 371]};</script>
+<script src="liquid-glass.js?v=5" defer></script>
+<script src="site.js?v=5" defer></script>
+</body>
+</html>

@@ -14,6 +14,7 @@ name: Deploy websites to GitHub Pages
 # /estacao-do-pao/ -> websites/TruongSon-demos/scrollcraft/builds/estacao-do-pao (prospect demo, scroll-craft, noindex)
 # /famous-princess/ -> websites/TruongSon-demos/scrollcraft/builds/famous-princess (prospect demo, scroll-craft, noindex)
 # /cantinho-mineiro/ -> websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro (prospect demo, scroll-craft, noindex)
+# /casa-honduras/ -> websites/TruongSon-demos/scrollcraft/builds/casa-honduras (prospect demo, scroll-craft, noindex)
 # /             -> a plain list of the approved sites (no primary demo, noindex)
 # Every push to main that touches these paths redeploys all sites.
 
@@ -85,6 +86,9 @@ jobs:
           mkdir -p _site/cantinho-mineiro
           cp -R websites/TruongSon-demos/scrollcraft/builds/cantinho-mineiro/. _site/cantinho-mineiro/
           rm -rf _site/cantinho-mineiro/README.md _site/cantinho-mineiro/BRIEF.md _site/cantinho-mineiro/PREFS.md _site/cantinho-mineiro/RESEARCH.md _site/cantinho-mineiro/assets/source _site/cantinho-mineiro/lab _site/cantinho-mineiro/.gitignore
+          mkdir -p _site/casa-honduras
+          cp -R websites/TruongSon-demos/scrollcraft/builds/casa-honduras/. _site/casa-honduras/
+          rm -rf _site/casa-honduras/README.md _site/casa-honduras/BRIEF.md _site/casa-honduras/PREFS.md _site/casa-honduras/RESEARCH.md _site/casa-honduras/assets/source _site/casa-honduras/lab _site/casa-honduras/.gitignore
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">
@@ -108,6 +112,7 @@ jobs:
             <li><a href="estacao-do-pao/">Estação do Pão</a></li>
             <li><a href="famous-princess/">Famous Princess African Kitchen</a></li>
             <li><a href="cantinho-mineiro/">Cantinho Mineiro</a></li>
+            <li><a href="casa-honduras/">Casa Honduras</a></li>
           </ul>
           HTML
           touch _site/.nojekyll
