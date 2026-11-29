@@ -19,6 +19,9 @@ def crop(src, box, name, w=900):
 
 sizes = {}
 sizes["fish"] = save(Image.open("lab/cuts/fish.png"), "fish", 1600, 86)
+# the small things that drift behind the menu: their coffee mug, avocado, two lime wedges (lab/cut_items.py)
+for n, w in (("mug", 340), ("avocado", 305), ("lime1", 103), ("lime2", 164)):
+    sizes[n] = save(Image.open(f"lab/cuts/{n}.png"), n, w, 86)
 # the menu's front faces
 PH = {
     "breakfast": ("fb/fb-60", [0, 0.02, 1, 0.74]),      # eggs, avocado, cream, casamiento, fried cheese

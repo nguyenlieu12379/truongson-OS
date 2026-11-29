@@ -22,6 +22,7 @@
   const shades = pnls.map((p) => [...p.querySelectorAll('.sh')]);
   const faces = [...menu.querySelectorAll('.face')];
   const card = $('card'), cta = $('cta'), slot = $('ctaSlot');
+  const items = [...document.querySelectorAll('.item')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -51,6 +52,27 @@
   const FOLD = 178.5;                         // a closed hinge: nearly flat on its neighbour, a hair of paper between
   const CLOSED = [0, FOLD, -FOLD, FOLD, -FOLD]; // zigzag, like their fold-out
   const FISH = SZ.fish;                         // [w, h]
+  // the drifting things: where each sits in each scene (fractions of the screen), its size and tilt.
+  // They glide from one scene's spot to the next as you scroll, behind the menu, clear of the copy.
+  //            hero          cover          open           peak           week           close
+  const ANCH = [0.04, 0.15, 0.33, 0.55, 0.75, 0.96];
+  const SPOTS = {
+    d: {
+      mug:     [[0.86, 0.2], [0.89, 0.3], [0.055, 0.36], [0.62, 0.1], [0.72, 0.1], [0.9, 0.2]],
+      avocado: [[0.07, 0.12], [0.87, 0.8], [0.95, 0.72], [0.3, 0.985], [0.22, 0.985], [0.47, 0.9]],
+      lime1:   [[0.44, 0.93], [0.47, 0.86], [0.94, 0.15], [0.78, 0.98], [0.86, 0.975], [0.76, 0.91]],
+      lime2:   [[0.58, 0.95], [0.43, 0.18], [0.07, 0.88], [0.47, 0.085], [0.52, 0.08], [0.42, 0.16]],
+      size:    { mug: 128, avocado: 190, lime1: 74, lime2: 96 },
+    },
+    m: {
+      mug:     [[0.86, 0.13], [0.8, 0.74], [1.3, 0.5], [1.3, 0.55], [1.3, 0.45], [0.84, 0.6]],
+      avocado: [[0.2, 0.93], [0.3, 0.85], [-0.3, 0.3], [-0.3, 0.4], [-0.3, 0.3], [0.2, 0.62]],
+      lime1:   [[0.72, 0.94], [0.66, 0.92], [1.2, 0.86], [1.2, 0.9], [1.2, 0.82], [0.6, 0.63]],
+      lime2:   [[0.12, 0.13], [0.16, 0.7], [-0.2, 0.72], [-0.2, 0.75], [-0.2, 0.7], [0.42, 0.6]],
+      size:    { mug: 74, avocado: 104, lime1: 42, lime2: 54 },
+    },
+  };
+  const TILT = { mug: -8, avocado: 14, lime1: 22, lime2: -16 };
 
   let VW = 0, VH = 0, TOP = 66, mob = false, L = {};
   let p = 0, pT = 0, t0 = performance.now(), forced = null, running = false;
@@ -94,15 +116,17 @@
     menu.classList.toggle('v', mob);
     if (mob) {
       L.pw = VW - pad * 2;
-      L.ph = Math.round(Math.max(150, Math.min(AV * 0.34, L.pw * 0.64)));
+      L.ph = Math.round(Math.max(160, Math.min(AV * 0.46, L.pw * 0.8)));
     } else {
-      L.headH = Math.max(48, Math.min(76, AV * 0.08));
-      const pw = Math.min((VW - pad * 2 - 8) / 5, (AV - L.headH - 56) / 2);
-      L.pw = Math.round(pw); L.ph = Math.round(pw * 2);
+      // big, readable panels: the open menu is wider than the screen and the camera pans along it
+      L.headH = Math.max(52, Math.min(80, AV * 0.085));
+      L.foot = Math.max(30, Math.min(56, AV * 0.055));
+      const ph = AV - L.headH - L.foot;
+      L.pw = Math.round(Math.min(ph * 0.52, (VW - pad * 2) / 3.05)); L.ph = Math.round(L.pw / 0.52);
     }
     pnls.forEach((el) => { put(el, 'width', `${L.pw}px`); put(el, 'height', `${L.ph}px`); put(el, 'transformOrigin', mob ? '50% 0' : '0 50%'); });
     // type on the paper scales with the panel; shrink it until every face fits
-    let fz = mob ? L.ph / 13.2 : L.pw / 15.2;
+    let fz = mob ? L.ph / 13.5 : L.pw / 16.2;
     for (let n = 0; n < 14; n++) {
       menu.style.fontSize = `${fz.toFixed(2)}px`;
       const over = faces.some((f) => { const b = f.querySelector('.body') || f; return b.scrollHeight > b.clientHeight + 1 || f.scrollHeight > f.clientHeight + 1; });
@@ -160,16 +184,12 @@
       L.view = { a: TOP + 10, b: VH - 14 };
       L.openC = { x: VW / 2 };
     } else {
-      L.openC = { x: VW / 2, y: TOP + L.headH + (AV - L.headH) / 2 };
-      L.head = { x: VW / 2 - L.pw * 2.5, y: Math.max(TOP + 2, L.openC.y - L.ph / 2 - head1.offsetHeight - 16) };
+      L.view = { a: pad, b: VW - pad };
+      L.openC = { y: TOP + L.headH + L.ph / 2 };
+      L.head = { x: pad, y: Math.max(TOP + 2, TOP + L.headH - head1.offsetHeight - 12) };
     }
-    // the fish parks in the margin under the open menu (desktop); swims off on phones
-    if (mob) L.park = fishR(VW + VW * 0.6, VH * 0.6, VW * 0.5);
-    else {
-      const below = L.openC.y + L.ph / 2, room = VH - below;
-      const fw = Math.min(VW * 0.18, (room - 18) * FISH[0] / FISH[1] * 0.8);
-      L.park = fishR(VW / 2 - L.pw * 2.5 + fw * 0.42, below + room / 2 + 2, fw);
-    }
+    // the fish swims off the right edge while the menu is open, and comes back for the close
+    L.park = mob ? fishR(VW * 1.6, VH * 0.6, VW * 0.5) : fishR(VW + L.fishH.w * 0.7, TOP + AV * 0.72, L.fishH.w * 0.5);
 
     // ---- close: the closed menu, back cover up (it is the card), the word and the fish beside it
     if (mob) {
@@ -185,7 +205,7 @@
       L.wEnd = { x: (VW - L.ww * s) / 2, y: y0 + head, s };
       L.fishE = fishR(VW / 2, L.wEnd.y - L.cap * s * 0.2 + fh / 2, fw);
     } else {
-      L.closeS = Math.min(1.5, (AV - 40) / L.ph, (VW * 0.4) / L.pw);
+      L.closeS = Math.min(1.5, (AV - 40) / L.ph, (VW * 0.36) / L.pw);
       L.closeC = { x: pad + VW * 0.05 + L.pw * L.closeS / 2, y: TOP + AV / 2 };
       const rx0 = L.closeC.x + L.pw * L.closeS / 2 + VW * 0.05, rw = VW - pad - rx0;
       const s = Math.min(1, rw * 0.94 / L.ww);
@@ -225,24 +245,21 @@
     let s = lerp(0.12, 1, grow), cx, cy;
     const f0 = L.fishH;
     const fishC = { x: f0.x + f0.w / 2, y: f0.y + f0.h / 2 };
+    // the camera: along the menu's axis, centre the strip when it fits, else pan through it
+    const Vv = L.view.b - L.view.a, E = ch.ext * s;
+    let u = 0;
+    if (p >= T.turn[0]) u = p < T.turn[1] ? 1 - turn : E3(seg(p, ...T.pan2));
+    else u = E3(seg(p, ...T.pan1));
+    const along = E <= Vv ? (L.view.a + L.view.b) / 2 : L.view.a + E / 2 - u * (E - Vv);
     if (mob) {
-      // the camera: centre the strip when it fits, else pan through it
-      const Vv = L.view.b - L.view.a, E = ch.ext * s;
-      let u = 0;
-      if (p >= T.turn[0]) u = p < T.turn[1] ? 1 - turn : E3(seg(p, ...T.pan2));
-      else u = E3(seg(p, ...T.pan1));
       const open = E3(seg(p, T.h1[0], T.h1[0] + 0.03));
-      const openY = E <= Vv ? (L.view.a + L.view.b) / 2 : L.view.a + E / 2 - u * (E - Vv);
-      const coverY = L.coverC.y;
-      cx = L.coverC.x;
-      cy = lerp(coverY, openY, open);
-      if (grow < 1) { cx = lerp(fishC.x, L.coverC.x, grow); cy = lerp(fishC.y, L.coverC.y, grow); }
+      cx = L.coverC.x; cy = lerp(L.coverC.y, along, open);
     } else {
       const open = E3(seg(p, T.h1[0], T.h1[1]));
-      cx = lerp(L.coverC.x, L.openC.x, open); cy = lerp(L.coverC.y, L.openC.y, open);
-      if (grow < 1) { cx = lerp(fishC.x, L.coverC.x, grow); cy = lerp(fishC.y, L.coverC.y, grow); }
+      cx = lerp(L.coverC.x, along, open); cy = lerp(L.coverC.y, L.openC.y, open);
     }
-    s *= 1 - (mob ? 0.16 : 0.26) * Math.sin(Math.PI * turn);
+    if (grow < 1) { cx = lerp(fishC.x, L.coverC.x, grow); cy = lerp(fishC.y, L.coverC.y, grow); }
+    s *= 1 - (mob ? 0.16 : 0.34) * Math.sin(Math.PI * turn);
     if (toC > 0) { cx = lerp(cx, L.closeC.x, toC); cy = lerp(cy, L.closeC.y, toC); s = lerp(s, L.closeS, toC); }
     return { k, ch, G: turn * 180, s, cx, cy, grow };
   }
@@ -327,6 +344,22 @@
       put(fishSh, 'width', `${r1(w)}px`); put(fishSh, 'height', `${r1(w * 0.09)}px`);
       put(fishSh, 'transform', `translate3d(${r1(F.x + F.w / 2 - w / 2)}px,${r1(F.y + F.h - w * 0.05)}px,0) scale(${Math.max(0.001, k).toFixed(3)})`);
       vis(fishSh, k > 0.001);
+    }
+
+    // ---- the drifting things: glide scene to scene, bob and turn a little, always behind the menu
+    {
+      const S = SPOTS[mob ? 'm' : 'd'];
+      let i = 0;
+      while (i < ANCH.length - 2 && p > ANCH[i + 1]) i++;
+      const t = E3(seg(p, ANCH[i], ANCH[i + 1]));
+      items.forEach((el, n) => {
+        const k = el.dataset.k, a = S[k][i], b = S[k][i + 1];
+        const w = S.size[k] * L.K, ar = SZ[k][1] / SZ[k][0];
+        const x = lerp(a[0], b[0], t) * VW - w / 2, y = lerp(a[1], b[1], t) * VH - w * ar / 2;
+        const bobY = still ? 0 : Math.sin(time * 0.8 + n * 1.7) * 6, bobR = still ? 0 : Math.sin(time * 0.5 + n) * 4;
+        put(el, 'width', `${r1(w)}px`);
+        put(el, 'transform', `translate3d(${r1(x)}px,${r1(y + bobY)}px,0) rotate(${r1(TILT[k] + bobR + (b[0] - a[0]) * t * 40)}deg)`);
+      });
     }
 
     // ---- the intro beside the closed menu; the scene heads above the open menu (desktop)

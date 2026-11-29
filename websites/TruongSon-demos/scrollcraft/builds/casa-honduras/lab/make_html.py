@@ -1,7 +1,7 @@
 # Writes index.html. Bump V on every change to site.css or site.js.
 # Run from the build folder: python lab/make_html.py
 import json
-V = 5
+V = 8
 WA = "https://wa.me/18328790260?text=Hola%21%20I%27d%20like%20to%20order%20from%20Casa%20Honduras."
 TEL = "tel:+18328790260"
 MAP = "https://www.google.com/maps/search/?api=1&amp;query=Casa+Honduras+9621+Bissonnet+St+Houston+TX+77036"
@@ -164,6 +164,12 @@ html = f'''<!doctype html>
       </div>
     </div>
 
+    <div class="items" id="items" aria-hidden="true">
+      <img class="item" data-k="mug" src="assets/mug.webp" alt="" decoding="async">
+      <img class="item" data-k="avocado" src="assets/avocado.webp" alt="" decoding="async">
+      <img class="item" data-k="lime1" src="assets/lime1.webp" alt="" decoding="async">
+      <img class="item" data-k="lime2" src="assets/lime2.webp" alt="" decoding="async">
+    </div>
     <span class="fish-sh" id="fishSh" aria-hidden="true"></span>
     <img class="fish" id="fish" src="assets/fish.webp" alt="Their pescado frito: a whole fried fish with a tomato slice and pico de gallo" fetchpriority="high">
   </div>

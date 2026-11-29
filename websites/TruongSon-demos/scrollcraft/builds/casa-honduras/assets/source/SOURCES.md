@@ -7,6 +7,7 @@ Almost every photo they post carries their "Casa Honduras" logo and address stam
 | File | What | Source |
 |---|---|---|
 | google/g071.jpg | Whole fried fish on a square plate (1284x1671). The hero cutout (`lab/cut.py`); its watermark sits on the plate, one fin edge only | Google Maps, Casa Honduras, "By owner" photos, fetched at `=s2400` (IDs in `google-ids.txt`, line = number) |
+| (items) | Coffee mug and avocado slices cut from fb-44 (their breakfast tray); two lime wedges from g071, the fish plate (`lab/cut_items.py`) | Facebook, Google |
 | google/g009.jpg | Baleadas in foil (top crop) | Google owner photo |
 | google/g004.jpg | Their dining room (crop clear of the diners) | Google owner photo |
 | google/g044.jpg | Sopa de gallina (left half) | Google owner photo |

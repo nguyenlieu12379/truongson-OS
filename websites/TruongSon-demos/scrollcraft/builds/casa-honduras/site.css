@@ -77,6 +77,11 @@ h2 em, .lead em { font: 400 1.08em/1 var(--serif); font-style: normal; letter-sp
 :root[data-theme-now="dark"] .fish { filter: drop-shadow(0 16px 20px rgb(0 0 0 / 0.7)); }
 .fish-sh { z-index: 11; width: 100px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--sh) / 0.28), rgb(var(--sh) / 0)); transform-origin: 50% 50%; will-change: transform; }
 
+/* small real things from their table drifting behind the menu: coffee, avocado, lime */
+.items { z-index: 1; width: 0; height: 0; }
+.item { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 10px 12px rgb(var(--sh) / 0.2)); }
+:root[data-theme-now="dark"] .item { filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.6)); }
+
 /* intro beside the closed menu, and the scene heads */
 .intro { z-index: 6; width: min(440px, 34vw); will-change: transform; }
 .intro h2 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.02; }
@@ -89,7 +94,7 @@ h2 em, .lead em { font: 400 1.08em/1 var(--serif); font-style: normal; letter-sp
 .head { z-index: 6; font-size: clamp(1.6rem, 2.4vw, 2.3rem); white-space: nowrap; will-change: transform; }
 
 /* ---- the menu: five panels on hinges. Panels are paper, faces are its two sides ---- */
-.menu-wrap { z-index: 5; width: 100%; height: 100%; perspective: 2600px; pointer-events: none; }
+.menu-wrap { z-index: 5; width: 100%; height: 100%; perspective: 3400px; pointer-events: none; }
 .menu { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
 .pnl { position: absolute; left: 0; top: 0; width: 200px; height: 400px; transform-style: preserve-3d; will-change: transform; pointer-events: auto; }
 .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--paper);

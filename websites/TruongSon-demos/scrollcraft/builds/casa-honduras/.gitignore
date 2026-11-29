@@ -11,6 +11,7 @@ assets/source/fb/*.jpg
 !assets/source/fb/fb-04.jpg
 !assets/source/fb/fb-55.jpg
 !assets/source/fb/fb-36.jpg
+!assets/source/fb/fb-44.jpg
 assets/source/menu/*.jpg
 !assets/source/menu/m03.jpg
 !assets/source/menu/m04.jpg
@@ -27,3 +28,4 @@ lab/fix.jpg
 lab/crops-grid.jpg
 lab/assets-sheet.jpg
 lab/menu-sheet.jpg
+lab/items-cand.jpg
