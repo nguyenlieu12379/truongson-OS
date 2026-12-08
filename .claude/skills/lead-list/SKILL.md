@@ -21,6 +21,8 @@ Method spec: `decisions/log.md`, entry 2026-11-25 "Lead list: batch find and tra
 
 - US, F&B, independent (no chains): sit-down restaurant or cafe only (see the rule below).
 - **Phone is required, WhatsApp is not (owner, 2026-11-29):** a working US phone number from the Google listing, the bio or posts. Outreach is a phone cold call, so WhatsApp is no longer a filter. Note WhatsApp in `notes` if seen.
+- **Instagram is required (owner, 2026-12-08):** the business must have its own active Instagram account (real food photos, posts). No Instagram = not a qualified lead: drop it, never write it. A Facebook page alone does not count. Never write a row with an empty `instagram` column.
+- **Instagram size (owner, 2026-12-08):** the account needs more than 100 posts or more than 1,000 followers. Below both = not qualified, drop it. Write the post and follower counts in `notes`.
 - **No official website:** nothing listed, or only Instagram, Facebook, Linktree, WhatsApp, or a DoorDash/UberEats ordering page. A dead or parked domain counts.
 - **Brand, not family (Son, 2026-11-25):** a named truck, cafe, restaurant or shop with a logo and its own look. Skip home bakers and family side accounts. Vary the F&B type. Prefer sit-down restaurants (a storefront, hundreds or thousands of Google reviews) over food trucks and pop-ups.
 - **Full sit-down only (owner, 2026-11-25):** a storefront restaurant or cafe with a real dining room, where guests sit and are served or eat in. Established: roughly 200+ Google reviews. Skip food trucks, street food, delivery-only or ghost kitchens, kiosks, counter snack shops (açaí, hot dog, pastel stands), home kitchens and pop-ups. A bakery counts only when it is also a sit-down cafe or restaurant. This overrides the "prefer" line above.
@@ -37,7 +39,7 @@ Method spec: `decisions/log.md`, entry 2026-11-25 "Lead list: batch find and tra
    3. Confirm no website with one Google search of name + city. If a domain shows up, check it with `check_url.py` (below) instead of guessing.
    4. Keep it only if it passes the target. Otherwise drop it and move on.
 3. **Repeat step 2** until N pass. Do not lower the target to fill N. If fewer pass, stop and report the count.
-4. **Append rows** to `prospects/leads.csv` with `status` = `new` and `next_action` = `build demo`, only for prospects that pass every check (formal F&B brand, no official website, phone confirmed). Columns: `#,status,name,city,state,type,phone,instagram,website_check,next_action,notes`. `#` is the row number: continue from the last row (1, 2, 3...). A prospect that fails any check is dropped and never written.
+4. **Append rows** to `prospects/leads.csv` with `status` = `new` and `next_action` = `build demo`, only for prospects that pass every check (formal F&B brand, no official website, phone confirmed, own Instagram confirmed). Columns: `#,status,name,city,state,type,phone,instagram,website_check,next_action,notes`. `#` is the row number: continue from the last row (1, 2, 3...). A prospect that fails any check is dropped and never written.
 5. **Report** the new rows: name, city, phone, one proof line for no website, Instagram link. Flag anything uncertain (shared number, second location) so the owner can drop it.
 
 ## Scrapling (only when needed)
@@ -67,6 +69,7 @@ Don't use Scrapling on Instagram or Facebook. Use the browser.
   - `built-S`, `built-A`, `built-B`, `built-C`: demo built and ranked by the owner (S best), not outreached yet. Same rank as in `websites/README.md` (2026-11-27).
   - `built`: demo built, not ranked yet.
   - `won`: said yes on the cold call and became a paying client.
+  - `uncontactable` (owner, 2026-12-08): cannot be reached for a cold call. Set only when the owner says so.
   - `rejected`: said no on the cold call. Never use it for a prospect that failed our checks (those are not written at all).
   Change a status only when the owner says so, except `new` on add.
 - Log a new standing rule from Son or Truong in this file.

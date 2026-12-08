@@ -518,3 +518,11 @@ Recorded as a must-have checklist in `websites/README.md`.
 **Alternatives considered:** Keep both and call `/prospecting` from `/lead-list` in a loop. Rejected: same one-per-run cost, and two skills to maintain.
 
 **Owner:** Son
+
+## 2026-12-08 - Lead list: Instagram required, size floor, `uncontactable` status
+
+**Decision:** `/lead-list` now needs the business's own Instagram. No Instagram, or a Facebook page only, means not qualified. The account also needs more than 100 posts or more than 1,000 followers. New tracker status `uncontactable`: the lead cannot be reached for a cold call, set only by the owner. Pakachi Kitchen, Sweets by Carla G and Espresso Vivace are set to `uncontactable`.
+
+**Why:** Son: a lead with no real Instagram presence is not a qualified lead.
+
+**Owner:** Son
