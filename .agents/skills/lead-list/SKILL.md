@@ -3,31 +3,33 @@ bike-method-phase: 1  # Phase 1 — Training wheels. Run manually first.
 three-ms-attribution: |
   Adapted from The Three Ms of AI™ © 2026 Nate Herk.
 name: lead-list
-description: Build a batch of US F&B prospects (phone number, no official website) into one tracker file, in one run. Fast Google-search path per lead, Scrapling for link checks and bulk city lists when asked. Use when Son or Truong says "build the lead list", "batch leads", "find 10 prospects", "lead list", "find leads", "find prospects", or "prospecting". Drafts the list only; never contacts anyone.
+description: Build a batch of F&B prospects in the US, Singapore, Philippines, Malaysia, Hong Kong or Australia (phone number, no official website) into one tracker file, in one run. Fast Google-search path per lead, Scrapling for link checks and bulk city lists when asked. Use when Son or Truong says "build the lead list", "batch leads", "find 10 prospects", "lead list", "find leads", "find prospects", or "prospecting". Drafts the list only; never contacts anyone.
 ---
 
 # Lead list
 
-Adds a batch of prospects to `prospects/leads.csv` in one run. Replaces the old one-at-a-time `/prospecting`. A prospect is auto-approved (owner, 2026-11-26) when it passes the target below, the no-website check and a working US phone number. No separate candidates file.
+Adds a batch of prospects to `prospects/leads.csv` in one run. Replaces the old one-at-a-time `/prospecting`. A prospect is auto-approved (owner, 2026-11-26) when it passes the target below, the no-website check and a working phone number. No separate candidates file.
 
-Method spec: `decisions/log.md`, entry 2026-11-25 "Lead list: batch find and track US F&B prospects". Autonomy L2 Drafted. KPI: qualified leads added per week (target 10+).
+Method spec: `decisions/log.md`, entry 2026-11-25 "Lead list: batch find and track US F&B prospects", widened 2026-12-11 "Lead list: five more English-speaking markets". Autonomy L2 Drafted. KPI: qualified leads added per week (target 10+).
 
 ## Inputs
 
 - Batch size N. Default 10.
-- Optional city, state or cuisine filter. Only if the user gives one.
+- Optional country, city, state or cuisine filter. Only if the user gives one.
 
 ## Target
 
-- US, F&B, independent (no chains): sit-down restaurant or cafe only (see the rule below).
-- **Phone is required, WhatsApp is not (owner, 2026-11-29):** a working US phone number from the Google listing, the bio or posts. Outreach is a phone cold call, so WhatsApp is no longer a filter. Note WhatsApp in `notes` if seen.
+- **Markets (Son, 2026-12-11):** US, Singapore, Philippines, Malaysia, Hong Kong, Australia. Every rule in this file applies the same way in all six. No mainland China (Instagram, Google and WhatsApp blocked there). Claude picks the country and cities unless the user names one.
+- **English required (Son, 2026-12-11):** the owner or staff must be able to talk business in English on a cold call. Proof: English on the menu, Instagram captions or replies to Google reviews. No English in any of them = drop it.
+- F&B, independent (no chains): sit-down restaurant or cafe only (see the rule below).
+- **Phone is required, WhatsApp is not (owner, 2026-11-29):** a working local phone number from the Google listing, the bio or posts. Outreach is a phone cold call, so WhatsApp is no longer a filter. Note WhatsApp in `notes` if seen.
 - **Instagram is required (owner, 2026-12-08):** the business must have its own active Instagram account (real food photos, posts). No Instagram = not a qualified lead: drop it, never write it. A Facebook page alone does not count. Never write a row with an empty `instagram` column.
 - **Instagram size (owner, 2026-12-08):** the account needs more than 100 posts or more than 1,000 followers. Below both = not qualified, drop it. Write the post and follower counts in `notes`.
 - **No official website:** nothing listed, or only Instagram, Facebook, Linktree, WhatsApp, or a DoorDash/UberEats ordering page. A dead or parked domain counts.
 - **Brand, not family (Son, 2026-11-25):** a named truck, cafe, restaurant or shop with a logo and its own look. Skip home bakers and family side accounts. Vary the F&B type. Prefer sit-down restaurants (a storefront, hundreds or thousands of Google reviews) over food trucks and pop-ups.
 - **Full sit-down only (owner, 2026-11-25):** a storefront restaurant or cafe with a real dining room, where guests sit and are served or eat in. Established: roughly 200+ Google reviews. Skip food trucks, street food, delivery-only or ghost kitchens, kiosks, counter snack shops (açaí, hot dog, pastel stands), home kitchens and pop-ups. A bakery counts only when it is also a sit-down cafe or restaurant. This overrides the "prefer" line above.
-- **Any formal F&B brand in the US (owner, 2026-11-28, confirmed 2026-11-29):** not only restaurants. A cafe, coffee shop, bakery, patisserie or dessert shop counts too when it is a branded storefront (its own name, logo and look) with roughly 200+ Google reviews. Still skip food trucks, home kitchens, pop-ups, kiosks and delivery-only. Claude picks the cities. This widens the sit-down rule above.
-- **No cuisine bias (Son, 2026-11-24):** any US F&B business. Don't narrow to one cuisine or state unless asked.
+- **Any formal F&B brand (owner, 2026-11-28, confirmed 2026-11-29):** not only restaurants. A cafe, coffee shop, bakery, patisserie or dessert shop counts too when it is a branded storefront (its own name, logo and look) with roughly 200+ Google reviews. Still skip food trucks, home kitchens, pop-ups, kiosks and delivery-only. Claude picks the cities. This widens the sit-down rule above.
+- **No cuisine bias (Son, 2026-11-24):** any F&B business. Don't narrow to one cuisine, country or state unless asked.
 - Skip anyone already listed: `prospects/leads.csv`, `websites/README.md`, `.agents/skills/site-building/FAILURES.md`.
 
 ## Steps
@@ -39,8 +41,8 @@ Method spec: `decisions/log.md`, entry 2026-11-25 "Lead list: batch find and tra
    3. Confirm no website with one Google search of name + city. If a domain shows up, check it with `check_url.py` (below) instead of guessing.
    4. Keep it only if it passes the target. Otherwise drop it and move on.
 3. **Repeat step 2** until N pass. Do not lower the target to fill N. If fewer pass, stop and report the count.
-4. **Append rows** to `prospects/leads.csv` with `status` = `new` and `next_action` = `build demo`, only for prospects that pass every check (formal F&B brand, no official website, phone confirmed, own Instagram confirmed). Columns: `#,status,name,city,state,type,phone,instagram,website_check,next_action,notes`. `#` is the row number: continue from the last row (1, 2, 3...). A prospect that fails any check is dropped and never written.
-5. **Report** the new rows: name, city, phone, one proof line for no website, Instagram link. Flag anything uncertain (shared number, second location) so the owner can drop it.
+4. **Append rows** to `prospects/leads.csv` with `status` = `new` and `next_action` = `build demo`, only for prospects that pass every check (formal F&B brand, no official website, phone confirmed, own Instagram confirmed, English confirmed). Columns: `#,status,name,city,state,country,type,phone,instagram,website_check,next_action,notes`. `#` is the row number: continue from the last row (1, 2, 3...). A prospect that fails any check is dropped and never written. `country` is `US`, `SG`, `PH`, `MY`, `HK` or `AU`. `state` is the state or region, blank for SG and HK. Write `phone` with the country code outside the US (e.g. `+65 6123 4567`).
+5. **Report** the new rows: name, city, country, phone, one proof line for no website, Instagram link. Flag anything uncertain (shared number, second location) so the owner can drop it.
 
 ## Scrapling (only when needed)
 

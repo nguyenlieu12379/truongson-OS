@@ -526,3 +526,13 @@ Recorded as a must-have checklist in `websites/README.md`.
 **Why:** Son: a lead with no real Instagram presence is not a qualified lead.
 
 **Owner:** Son
+
+## 2026-12-11 - Lead list: five more English-speaking markets
+
+**Decision:** `/lead-list` now covers Singapore, Philippines, Malaysia, Hong Kong and Australia as well as the US. Every existing lead rule applies the same way in all six markets. New rule for all markets: the owner or staff must speak English, shown on the menu, Instagram captions or Google review replies. `leads.csv` gets a `country` column (`US`, `SG`, `PH`, `MY`, `HK`, `AU`).
+
+**Why:** Son: closer time zones to Vietnam make cold calls easier, and English-only avoids a language barrier.
+
+**Alternatives considered:** Mainland China. Rejected: Instagram, Google and WhatsApp are blocked, F&B runs on WeChat and delivery apps, sites need an ICP license, and few owners speak English.
+
+**Owner:** Son
